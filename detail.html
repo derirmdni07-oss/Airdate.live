@@ -2,25 +2,20 @@
 <html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    
-    <!-- Open Graph Tags -->
-    <meta property="og:site_name" content="FLIX STREAMING PLATFORM">
-    <meta property="og:type" content="video.tv_show">
-    <meta property="og:title" id="og-title" content="FLIX - PLAY">
-    <meta property="og:description" id="og-desc" content="Streaming and watching movies or series online in Ultra HD 4K.">
-    <meta property="og:image" id="og-image" content="https://image.tmdb.org/t/p/original/wwemzKWzjKYJFfCeiB57q3r4Bcm.jpg">
-    <meta property="og:url" id="og-url" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AIR.LIVE — Stream Movies & TV Series</title>
+    <meta name="description" content="Watch and stream high-definition movies and TV series on AIR.LIVE.">
 
-    <title>FLIX - PLAY</title>
-    
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100' height='100' rx='25' fill='%2305070c'/><path d='M32 25 L68 50 L32 75 Z' fill='url(%23g)'/></svg>">
-    
-    <!-- Google Fonts & Font Awesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Tailwind CSS Framework Configuration -->
+    <!-- Browser Tab Icon: AIR -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='airGrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230f172a'/><rect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%2338bdf8' stroke-opacity='0.4' stroke-width='3'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Outfit, Plus Jakarta Sans, Arial, sans-serif' font-weight='900' font-size='36' letter-spacing='-1' fill='url(%23airGrad)'>AIR</text></svg>">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -33,14 +28,15 @@
                     },
                     colors: {
                         brand: {
+                            300: '#7dd3fc',
                             400: '#38bdf8',
                             500: '#0ea5e9',
                             600: '#0284c7',
                             DEFAULT: '#0ea5e9',
                         },
-                        surface: '#0b0f17',
-                        dark: '#05070c',
-                        light: '#f1f5f9',
+                        slatebase: '#0f172a',
+                        slatepanel: '#172238',
+                        slatecard: '#1e293b',
                     }
                 }
             }
@@ -48,25 +44,15 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: auto;
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
 
         body {
-            transition: background-color 0.35s ease, color 0.35s ease;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-
-        .touch-scroll {
-            -webkit-overflow-scrolling: touch;
-            cursor: grab;
-            scroll-behavior: smooth;
-        }
-        .touch-scroll.is-dragging {
-            cursor: grabbing;
-            scroll-behavior: auto;
+            padding-bottom: var(--safe-bottom);
         }
 
         .hide-scrollbar::-webkit-scrollbar {
@@ -77,265 +63,262 @@
             scrollbar-width: none;
         }
 
-        .clickable {
-            transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease;
-            cursor: pointer;
-            user-select: none;
+        .drag-scroll {
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+            scroll-behavior: smooth;
         }
-        .clickable:active {
-            transform: scale(0.95);
-            opacity: 0.85;
-        }
-
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(15, 23, 42, 0.1);
-        }
-        .dark .glass-panel {
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        .drag-scroll:active {
+            cursor: grabbing;
+            scroll-behavior: auto;
         }
 
-        .card-active {
+        /* Balanced, Well-Lit Cinematic Backdrop */
+        .cinematic-dark {
+            background:
+                radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
+                linear-gradient(to right, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.42) 50%, rgba(15, 23, 42, 0.08) 100%),
+                linear-gradient(to top, #0f172a 3%, rgba(15, 23, 42, 0.34) 45%, rgba(15, 23, 42, 0.12) 100%);
+        }
+
+        .cinematic-light {
+            background:
+                radial-gradient(circle at 75% 22%, rgba(14, 165, 233, 0.12) 0%, transparent 55%),
+                linear-gradient(to right, rgba(248, 250, 252, 0.88) 0%, rgba(248, 250, 252, 0.48) 50%, rgba(248, 250, 252, 0.10) 100%),
+                linear-gradient(to top, #f8fafc 3%, rgba(248, 250, 252, 0.40) 45%, rgba(248, 250, 252, 0.12) 100%);
+        }
+
+        .video-card-active {
             border-color: #38bdf8 !important;
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.45) !important;
-            z-index: 10;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.32), 0 12px 24px -8px rgba(2, 132, 199, 0.4);
         }
 
-        .backdrop-overlay-dark {
-            background: linear-gradient(
-                to bottom,
-                rgba(5, 7, 12, 0.45) 0%,
-                rgba(5, 7, 12, 0.65) 40%,
-                rgba(5, 7, 12, 0.90) 75%,
-                #05070c 100%
-            );
-        }
-        
-        .backdrop-overlay-light {
-            background: linear-gradient(
-                to bottom,
-                rgba(241, 245, 249, 0.35) 0%,
-                rgba(241, 245, 249, 0.72) 45%,
-                rgba(241, 245, 249, 0.94) 78%,
-                #f1f5f9 100%
-            );
+        .season-poster-active {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 10px 22px -6px rgba(14, 165, 233, 0.45);
         }
 
-        @keyframes playPulse {
-            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.65); }
-            70% { box-shadow: 0 0 0 16px rgba(14, 165, 233, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
-        }
-        .play-pulse {
-            animation: playPulse 2.2s infinite;
+        .text-shadow-hero {
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
         }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-up {
-            animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        @keyframes smoothReveal {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .pt-safe {
-            padding-top: max(0.75rem, env(safe-area-inset-top));
-        }
-        .pb-safe {
-            padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+        .smooth-enter {
+            animation: smoothReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
     </style>
 </head>
-<body class="antialiased bg-light dark:bg-dark text-slate-900 dark:text-white min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+<body class="antialiased bg-slate-50 dark:bg-slatebase text-slate-900 dark:text-slate-100 min-h-[100dvh] flex flex-col justify-between transition-colors duration-300">
 
-    <!-- Navbar -->
-    <header id="main-nav" class="fixed top-0 left-0 right-0 h-16 sm:h-20 flex items-center justify-between px-4 sm:px-8 z-50 bg-gradient-to-b from-white/90 via-white/50 to-transparent dark:from-black/90 dark:via-black/45 dark:to-transparent pt-safe transition-all duration-300">
-        <div class="flex items-center gap-6">
-            <a href="/" class="clickable flex items-center gap-2 group select-none">
-                <span class="font-display text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-                    FL<span class="text-brand-500 dark:text-brand-400">IX</span>
-                </span>
+    <!-- TOP NAVIGATION BAR -->
+    <header id="navbar" style="padding-top: var(--safe-top);" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
+
+            <!-- Brand Text Only -->
+            <a href="/" class="inline-flex items-baseline font-display font-black text-lg sm:text-xl tracking-tight select-none shrink-0 drop-shadow transition-transform duration-200 hover:scale-[1.02]">
+                <span class="text-slate-900 dark:text-white">AIR</span><span class="text-brand-500 dark:text-brand-400">.LIVE</span>
             </a>
-        </div>
-        
-        <div class="flex items-center gap-2.5">
-            <div class="relative w-40 sm:w-64 transition-all focus-within:w-48 sm:focus-within:w-72">
-                <input type="text" id="search-input" autocomplete="off" placeholder="Search title or TMDB ID..." class="w-full bg-white/80 dark:bg-white/10 text-xs font-semibold pl-9 pr-8 py-2.5 rounded-full border border-slate-300/80 dark:border-white/20 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 backdrop-blur-md placeholder-slate-500 dark:placeholder-gray-300 shadow-sm transition-all">
-                <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-500 dark:text-gray-300 pointer-events-none"></i>
-                <button id="clear-search-btn" onclick="clearSearchInput()" aria-label="Clear Search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700 dark:text-gray-400 dark:hover:text-white transition-colors">
-                    <i class="fas fa-times-circle"></i>
+
+            <!-- Search & Theme Controls -->
+            <div class="flex items-center gap-2 flex-1 max-w-xs justify-end">
+                <div class="relative w-full max-w-[185px] sm:max-w-[235px]">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        id="search-input"
+                        autocomplete="off"
+                        placeholder="Search title"
+                        class="w-full h-8 sm:h-9 pl-8 pr-7 rounded-full text-[11px] sm:text-xs font-medium bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/20 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400/25 backdrop-blur-md transition-all"
+                    >
+                    <button id="clear-search-btn" onclick="clearSearchInput()" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5">
+                        <i class="fas fa-times-circle text-[11px]"></i>
+                    </button>
+                </div>
+
+                <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/20 flex items-center justify-center hover:border-brand-400 transition-all backdrop-blur-md active:scale-95">
+                    <i id="theme-icon" class="fas fa-sun text-amber-400 text-xs"></i>
                 </button>
             </div>
-
-            <button id="theme-toggle" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center clickable shadow-sm" aria-label="Toggle Theme" onclick="toggleTheme()">
-                <i id="theme-icon" class="fas fa-sun text-amber-400 text-sm"></i>
-            </button>
         </div>
     </header>
 
-    <!-- Main Hero & Content (Mulai dari atas, Watch Now diutamakan di viewport awal) -->
-    <div class="relative w-full flex flex-col justify-start">
-        
-        <!-- Dynamic Backdrop -->
-        <div id="backdrop-container" class="fixed inset-x-0 top-0 h-[90vh] sm:h-screen bg-cover bg-center bg-no-repeat transition-all duration-700 ease-in-out scale-100 pointer-events-none">
-            <div class="absolute inset-0 backdrop-overlay-light dark:hidden"></div>
-            <div class="absolute inset-0 backdrop-overlay-dark hidden dark:block"></div>
+    <!-- MAIN CONTENT -->
+    <div class="relative flex-1 flex flex-col">
+        <!-- Brighter Full-Bleed Backdrop Layer -->
+        <div id="backdrop-container" class="absolute inset-x-0 top-0 h-[76vh] sm:h-[84vh] bg-cover bg-center bg-no-repeat transition-all duration-700 ease-out pointer-events-none brightness-110 contrast-[1.03] opacity-0">
+            <div class="absolute inset-0 cinematic-light dark:hidden"></div>
+            <div class="absolute inset-0 cinematic-dark hidden dark:block"></div>
         </div>
 
-        <main class="relative z-10 px-4 sm:px-8 md:px-12 pt-20 sm:pt-24 pb-14 sm:pb-20 w-full max-w-6xl mx-auto">
-            
-            <!-- Bagian Utama: Langsung tampil di atas dengan PLAY NOW & Download -->
-            <div class="max-w-2xl min-h-[72vh] sm:min-h-[76vh] flex flex-col justify-center animate-fade-up">
-                <!-- Live / Episode Indicator -->
-                <div id="status-viewer" class="inline-flex flex-wrap items-center gap-2 mb-3.5 w-fit">
-                    <span class="bg-gradient-to-r from-red-600 to-rose-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-red-600/30">
-                        <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
-                        Streaming
-                    </span>
-                    <span id="current-ep-label" class="text-[11px] font-extrabold text-slate-800 dark:text-white tracking-wide bg-white/80 dark:bg-black/60 px-3.5 py-1 rounded-full backdrop-blur-md border border-slate-200 dark:border-white/20 shadow-sm">
-                        SEASON 1 — EPISODE 1
-                    </span>
-                </div>
+        <main id="main-content" class="relative z-10 max-w-6xl mx-auto w-full px-3.5 sm:px-6 pt-20 sm:pt-24 pb-10 sm:pb-14 opacity-0 transition-opacity duration-500 ease-out">
 
-                <!-- Title -->
-                <h1 id="v-title" class="font-display text-3xl sm:text-5xl md:text-6xl font-black mb-3.5 leading-[1.1] tracking-tight text-slate-900 dark:text-white drop-shadow-sm dark:drop-shadow-xl">
-                    Loading...
-                </h1>
-                
-                <!-- Metadata Pills -->
-                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-3.5">
-                    <div id="v-rating" class="h-8 bg-white/80 dark:bg-black/60 backdrop-blur-xl border border-amber-500/40 text-amber-600 dark:text-amber-300 text-xs font-extrabold px-3.5 rounded-full shadow-sm flex items-center justify-center gap-1.5 transition-transform duration-300 hover:scale-105">
-                        <i class="fas fa-star text-amber-500 dark:text-amber-400 text-xs"></i>
-                        <span class="font-extrabold text-xs sm:text-sm tracking-tight">8.0</span>
-                    </div>
-                    <div id="v-year" class="h-8 bg-white/80 dark:bg-black/60 backdrop-blur-xl border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-xs font-extrabold px-3.5 rounded-full shadow-sm flex items-center justify-center gap-1.5 transition-transform duration-300 hover:scale-105">
-                        <i class="far fa-calendar-alt text-brand-500 dark:text-brand-400 text-xs"></i>
-                        <span>2004</span>
-                    </div>
-                    <div id="v-runtime" class="h-8 bg-white/80 dark:bg-black/60 backdrop-blur-xl border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-xs font-extrabold px-3.5 rounded-full shadow-sm flex items-center justify-center gap-1.5 transition-transform duration-300 hover:scale-105">
-                        <i class="far fa-clock text-brand-500 dark:text-brand-400 text-xs"></i>
-                        <span>60 min</span>
-                    </div>
-                    <div class="h-8 bg-brand-500/15 dark:bg-gradient-to-r dark:from-sky-500/20 dark:via-brand-500/20 dark:to-blue-600/20 backdrop-blur-xl border border-brand-500/40 text-brand-600 dark:text-brand-400 text-xs font-extrabold px-3.5 rounded-full shadow-sm flex items-center justify-center gap-1.5 transition-transform duration-300 hover:scale-105">
-                        <i class="fas fa-bolt text-amber-500 dark:text-amber-400 text-xs"></i>
-                        <span>Ultra HD 4K</span>
+            <!-- Hero Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-end">
+
+                <!-- Poster Column (Tablet & Desktop) -->
+                <div class="hidden md:block md:col-span-3">
+                    <div class="relative aspect-[2/3] w-full max-w-[235px] rounded-2xl overflow-hidden bg-slatecard border border-slate-200 dark:border-white/20 shadow-xl transition-transform duration-500 hover:scale-[1.02]">
+                        <img id="v-poster" src="https://placehold.co/400x600/1e293b/38bdf8?text=AIR" alt="Poster" class="w-full h-full object-cover transition-opacity duration-500">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slatebase/85 backdrop-blur-md border border-brand-400/35 text-[9px] font-extrabold tracking-wider uppercase text-brand-400">
+                            ULTRA HD
+                        </span>
                     </div>
                 </div>
 
-                <!-- Genre Tags -->
-                <div id="v-genres" class="flex flex-wrap items-center gap-1.5 mb-4"></div>
+                <!-- Media Info & Controls -->
+                <div class="md:col-span-9 flex flex-col items-start">
 
-                <!-- Overview -->
-                <div class="mb-6 max-w-xl">
-                    <p id="v-overview" class="text-slate-700 dark:text-slate-200 text-xs sm:text-sm leading-relaxed font-medium line-clamp-3 sm:line-clamp-4 transition-all">
-                        Loading overview...
-                    </p>
-                    <button id="toggle-overview-btn" onclick="toggleOverview()" class="hidden mt-1.5 text-[11px] font-bold text-brand-600 dark:text-brand-400 hover:underline">
-                        Read more
-                    </button>
-                </div>
+                    <!-- Status Pill (Red Dot + STREAMING) & Active Episode Tag -->
+                    <div id="status-viewer" class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-red-500/15 dark:bg-red-900/60 border border-red-500/40 text-red-600 dark:text-red-300 backdrop-blur-md shadow-sm">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-80"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                            </span>
+                            STREAMING
+                        </span>
 
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="redirectToFlix()" class="bg-gradient-to-r from-brand-400 via-brand-500 to-brand-600 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm py-3.5 px-7 rounded-xl flex items-center justify-center gap-2.5 transition-all active:scale-95 shadow-xl shadow-brand-500/30 group play-pulse cursor-pointer">
-                        <div class="w-5 h-5 rounded-full bg-slate-950 text-brand-400 flex items-center justify-center pl-0.5 group-hover:scale-110 transition-transform">
-                            <i class="fas fa-play text-[9px]"></i>
+                        <span id="current-ep-label" class="px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-white/85 dark:bg-slatepanel/80 border border-slate-300/70 dark:border-white/15 text-slate-800 dark:text-white backdrop-blur-md transition-all duration-300">
+                            S1 • E1
+                        </span>
+
+                        <span id="ep-subtitle-pill" class="hidden px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-brand-500/15 dark:bg-brand-500/20 border border-brand-400/30 text-brand-700 dark:text-brand-300 backdrop-blur-md truncate max-w-[230px] sm:max-w-sm transition-all duration-300"></span>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 id="v-title" class="font-display text-2xl sm:text-4xl lg:text-[44px] font-black tracking-tight text-slate-900 dark:text-white dark:text-shadow-hero leading-[1.12] mb-3 transition-all duration-300">
+                        Loading...
+                    </h1>
+
+                    <!-- Meta Badges -->
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-4">
+                        <div id="v-rating" class="h-7 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-700 dark:text-amber-300 text-[11px] font-extrabold flex items-center gap-1 backdrop-blur-md">
+                            <i class="fas fa-star text-amber-400 text-[10px]"></i>
+                            <span>8.0</span>
                         </div>
-                        <span class="uppercase tracking-wider">PLAY NOW</span>
-                    </button>
+                        <div id="v-year" class="h-7 px-2.5 rounded-lg bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-100 text-[11px] font-bold flex items-center gap-1 backdrop-blur-md">
+                            <i class="far fa-calendar text-brand-500 dark:text-brand-400 text-[10px]"></i>
+                            <span>2026</span>
+                        </div>
+                        <div id="v-runtime" class="h-7 px-2.5 rounded-lg bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-100 text-[11px] font-bold flex items-center gap-1 backdrop-blur-md">
+                            <i class="far fa-clock text-brand-500 dark:text-brand-400 text-[10px]"></i>
+                            <span>60m</span>
+                        </div>
+                    </div>
 
-                    <button onclick="redirectToFlix()" class="bg-white/85 hover:bg-white dark:bg-white/10 dark:hover:bg-white/20 border border-slate-300 dark:border-white/20 text-slate-900 dark:text-white font-bold text-xs sm:text-sm py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 backdrop-blur-md transition-all active:scale-95 shadow-md cursor-pointer">
-                        <i class="fas fa-download text-brand-500 dark:text-brand-400 text-xs"></i>
-                        <span class="uppercase tracking-wider">Download</span>
-                    </button>
+                    <!-- Editorial Episode Overview -->
+                    <div class="w-full max-w-2xl mb-6 pl-3.5 border-l-2 border-brand-400 transition-all duration-300">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span id="overview-scope-label" class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                                Episode Synopsis
+                            </span>
+                            <span id="ep-air-date" class="text-[10px] font-semibold text-slate-600 dark:text-slate-300"></span>
+                        </div>
+                        <p id="v-overview" class="text-slate-800 dark:text-slate-100 dark:text-shadow-hero text-xs sm:text-sm leading-relaxed font-medium line-clamp-3 sm:line-clamp-4 transition-opacity duration-300">
+                            Loading synopsis...
+                        </p>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                        <button onclick="redirectToUnlock()" class="flex-1 sm:flex-initial h-10 sm:h-11 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-brand-400 to-brand-600 hover:brightness-110 text-slate-950 font-extrabold text-[11px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg shadow-brand-500/30 transition-all duration-200 active:scale-95">
+                            <i class="fas fa-play text-[10px]"></i>
+                            <span>Watch Now</span>
+                        </button>
+
+                        <button onclick="redirectToUnlock()" class="flex-1 sm:flex-initial h-10 sm:h-11 px-4 sm:px-5 rounded-xl bg-white/85 dark:bg-slatepanel/85 hover:bg-white dark:hover:bg-slatecard border border-slate-300 dark:border-white/20 text-slate-900 dark:text-white font-bold text-[11px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-2 backdrop-blur-md transition-all duration-200 active:scale-95">
+                            <i class="fas fa-circle-info text-brand-500 dark:text-brand-400 text-xs"></i>
+                            <span>More Info</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- TV Series Seasons & Episodes (Di bawah, diakses dengan scroll ke bawah) -->
-            <div id="tv-layout" class="hidden mt-6 sm:mt-10 animate-fade-up">
-                <!-- Seasons -->
-                <div class="mb-6">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="font-display text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="fas fa-layer-group text-brand-500 dark:text-brand-400 text-xs"></i>
-                            <span>Select Season</span>
-                        </h2>
-                        <div class="h-[1px] flex-1 mx-3 bg-slate-300/70 dark:bg-white/15"></div>
-                        <div class="hidden sm:flex items-center gap-1.5">
-                            <button onclick="scrollContainer('season-pills', -320)" aria-label="Scroll Seasons Left" class="w-7 h-7 rounded-full glass-panel flex items-center justify-center text-xs text-slate-700 dark:text-white hover:border-brand-400 transition-colors">
-                                <i class="fas fa-chevron-left"></i>
-                            </button>
-                            <button onclick="scrollContainer('season-pills', 320)" aria-label="Scroll Seasons Right" class="w-7 h-7 rounded-full glass-panel flex items-center justify-center text-xs text-slate-700 dark:text-white hover:border-brand-400 transition-colors">
-                                <i class="fas fa-chevron-right"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div id="season-pills" class="flex gap-3 overflow-x-auto touch-scroll hide-scrollbar pb-2 pt-1"></div>
-                </div>
+            <!-- TV SEASONS (POSTER CARDS) & EPISODES (VIDEO PLAYER CARDS) -->
+            <section id="tv-layout" class="hidden mt-9 sm:mt-12 space-y-7">
 
-                <!-- Episodes -->
+                <!-- 1. SEASONS (Using Poster Cards) -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
-                        <h2 class="font-display text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="fas fa-list-ul text-brand-500 dark:text-brand-400 text-xs"></i>
-                            <span>Episode List</span>
-                        </h2>
-                        <div class="h-[1px] flex-1 mx-3 bg-slate-300/70 dark:bg-white/15"></div>
-                        <div class="hidden sm:flex items-center gap-1.5">
-                            <button onclick="scrollContainer('episode-scroll', -420)" aria-label="Scroll Episodes Left" class="w-7 h-7 rounded-full glass-panel flex items-center justify-center text-xs text-slate-700 dark:text-white hover:border-brand-400 transition-colors">
-                                <i class="fas fa-chevron-left"></i>
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-4 rounded-full bg-brand-400"></span>
+                            <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                                Seasons
+                            </h2>
+                            <span id="season-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-300"></span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="scrollContainer('season-pills', -260)" aria-label="Scroll seasons left" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                                <i class="fas fa-chevron-left text-[10px]"></i>
                             </button>
-                            <button onclick="scrollContainer('episode-scroll', 420)" aria-label="Scroll Episodes Right" class="w-7 h-7 rounded-full glass-panel flex items-center justify-center text-xs text-slate-700 dark:text-white hover:border-brand-400 transition-colors">
-                                <i class="fas fa-chevron-right"></i>
+                            <button onclick="scrollContainer('season-pills', 260)" aria-label="Scroll seasons right" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                                <i class="fas fa-chevron-right text-[10px]"></i>
                             </button>
                         </div>
                     </div>
-                    <div id="episode-scroll" class="flex gap-3.5 overflow-x-auto touch-scroll hide-scrollbar pb-2 pt-1"></div>
+                    <div id="season-pills" class="flex gap-2.5 sm:gap-3 overflow-x-auto drag-scroll hide-scrollbar py-1 snap-x"></div>
                 </div>
-            </div>
+
+                <!-- 2. EPISODES (Using 16:9 Video Player Cards) -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-4 rounded-full bg-brand-400"></span>
+                            <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                                Episodes Playlist
+                            </h2>
+                            <span id="episode-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/15 text-slate-700 dark:text-slate-200"></span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="scrollContainer('episode-scroll', -420)" aria-label="Scroll episodes left" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                                <i class="fas fa-chevron-left text-[10px]"></i>
+                            </button>
+                            <button onclick="scrollContainer('episode-scroll', 420)" aria-label="Scroll episodes right" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                                <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="episode-scroll" class="flex gap-3 sm:gap-4 overflow-x-auto drag-scroll hide-scrollbar py-1 snap-x"></div>
+                </div>
+
+            </section>
         </main>
     </div>
 
-    <!-- Search Modal -->
-    <div id="search-modal" onclick="if(event.target === this) closeSearchModal()" class="fixed inset-0 z-[80] hidden flex items-start justify-center bg-slate-950/80 backdrop-blur-md pt-20 px-3 pb-6 transition-opacity duration-300 opacity-0 overflow-y-auto">
-        <div class="w-full max-w-4xl bg-white dark:bg-surface border border-slate-200 dark:border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">Search Results</h2>
-                        <p id="search-query-label" class="text-[11px] text-slate-500 dark:text-gray-400">Type a title or valid TMDB ID</p>
-                    </div>
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" onclick="if(event.target === this) closeSearchModal()" class="fixed inset-0 z-[80] hidden items-start justify-center bg-slatebase/80 backdrop-blur-md pt-16 sm:pt-20 px-3.5 pb-6 transition-opacity duration-200 opacity-0 overflow-y-auto">
+        <div class="w-full max-w-3xl bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3 mb-3.5">
+                <div>
+                    <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Search Catalog</h2>
+                    <p id="search-query-label" class="text-[10px] text-slate-500 dark:text-slate-400">Title</p>
                 </div>
-                <button onclick="closeSearchModal()" aria-label="Close Search Modal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-brand-500 hover:text-white text-slate-700 dark:text-white flex items-center justify-center transition-all text-xs cursor-pointer">
-                    <i class="fas fa-times"></i>
+                <button onclick="closeSearchModal()" aria-label="Close Search" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/10 hover:bg-brand-500 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                    <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
-
-            <div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 min-h-[160px]"></div>
+            <div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3 min-h-[140px]"></div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="relative z-10 border-t border-slate-200 dark:border-white/10 bg-white/70 dark:bg-surface/60 backdrop-blur-md py-6 px-3 text-center pb-safe">
-        <div class="max-w-4xl mx-auto flex flex-col items-center gap-2">
-            <a href="/" class="clickable flex items-center gap-1.5 group select-none">
-                <span class="font-display text-lg font-black text-slate-900 dark:text-white tracking-wider leading-none">
-                    FL<span class="text-brand-500 dark:text-brand-400">IX</span>
-                </span>
+    <!-- CENTERED CLOSING FOOTER -->
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-white/85 dark:bg-slatepanel/85 backdrop-blur-md py-6 px-4 text-center">
+        <div class="max-w-4xl mx-auto flex flex-col items-center justify-center gap-1.5">
+            <a href="/" class="inline-flex items-baseline font-display font-black text-sm tracking-tight select-none">
+                <span class="text-slate-900 dark:text-white">AIRDATE</span><span class="text-brand-500 dark:text-brand-400">.LIVE</span>
             </a>
-            <p class="text-slate-500 dark:text-gray-500 text-[10px] tracking-widest font-bold uppercase">
-                &copy; 2026 FLIX STREAMING PLATFORM. ALL RIGHTS RESERVED.
-            </p>
-            <p class="text-slate-500 dark:text-gray-500 text-[10px] tracking-widest font-bold uppercase">
-                <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/0b88eeac17058c1fe0d084559f865668"></script>
-                <div id="container-0b88eeac17058c1fe0d084559f865668"></div>
+            <p class="text-slate-600 dark:text-slate-300 text-[11px] font-bold tracking-wider uppercase">
+               IKLAN ADS NATIVE
             </p>
         </div>
     </footer>
@@ -348,84 +331,100 @@
             FULL: 'https://image.tmdb.org/t/p/original'
         };
 
+        const STORAGE_KEYS = {
+            THEME: 'airlive_theme',
+            SESSION_PLAY: 'airlive_media_data',
+            WATCH_MAP: 'airlive_watch_state'
+        };
+
         let mainOverview = "";
-        let mainPosterUrl = ""; 
-        let currentStillPath = "";
-        
+        let mainBackdropUrl = "";
+        let mainPosterUrl = "";
+        let defaultShowRuntimeMins = 45;
         let currentType = 'tv';
-        let currentId = '549';
-        let currentSNum = 26;
-        let currentEpNum = 1;
+        let currentId = '27181';
+        let currentSNum = 24;
+        let currentEpNum = 126;
         let cachedTvData = null;
+        let cachedEpisodesList = [];
         let searchDebounce = null;
-        let isDraggingScroll = false;
 
-        function scrollToTopInstant() {
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            document.documentElement.scrollTop = 0;
-            document.body.scrollTop = 0;
-        }
+        function formatVideoTimestamp(minutes) {
+            const minsNum = Number(minutes);
+            if (!minsNum || minsNum <= 0) return null;
+            const totalSeconds = Math.round(minsNum * 60);
+            const hrs = Math.floor(totalSeconds / 3600);
+            const rem = totalSeconds % 3600;
+            const mins = Math.floor(rem / 60);
+            const secs = rem % 60;
 
-        function centerCardHorizontally(cardId, containerId) {
-            const card = document.getElementById(cardId);
-            const container = document.getElementById(containerId);
-            if (!card || !container) return;
-            const targetScroll = card.offsetLeft - (container.clientWidth / 2) + (card.clientWidth / 2);
-            container.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
-        }
-
-        function updateFacebookOpenGraph(title, description, imageUrl) {
-            document.getElementById('og-title').setAttribute('content', `${title} — FLIX STREAMING`);
-            document.getElementById('og-desc').setAttribute('content', description || 'Watch series and movies in Ultra HD 4K.');
-            if (imageUrl) {
-                document.getElementById('og-image').setAttribute('content', imageUrl);
+            const pad = (n) => String(n).padStart(2, '0');
+            if (hrs > 0) {
+                return `${hrs}:${pad(mins)}:${pad(secs)}`;
             }
-            document.getElementById('og-url').setAttribute('content', window.location.href);
+            return `${pad(mins)}:${pad(secs)}`;
         }
 
-        function redirectToFlix(epNum = currentEpNum) {
-            if (isDraggingScroll) return;
+        function resolveEpisodeMinutes(epData) {
+            if (epData && typeof epData.runtime === 'number' && epData.runtime > 0) {
+                return epData.runtime;
+            }
+            return defaultShowRuntimeMins;
+        }
+
+        function saveWatchState(type, id, s, e) {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.WATCH_MAP);
+                const map = raw ? JSON.parse(raw) : {};
+                map[`${type}_${id}`] = { s: Number(s), e: Number(e), updatedAt: Date.now() };
+                localStorage.setItem(STORAGE_KEYS.WATCH_MAP, JSON.stringify(map));
+            } catch (_) {}
+        }
+
+        function getSavedWatchState(type, id) {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.WATCH_MAP);
+                if (!raw) return null;
+                const map = JSON.parse(raw);
+                return map[`${type}_${id}`] || null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function redirectToUnlock(epNum = currentEpNum) {
+            const targetEp = Number(epNum) || currentEpNum;
+            currentEpNum = targetEp;
+            saveWatchState(currentType, currentId, currentSNum, targetEp);
+
             const playPayload = {
+                domain: 'air.live',
                 type: currentType,
                 id: currentId,
                 s: currentSNum,
-                e: epNum
+                e: targetEp
             };
-            sessionStorage.setItem('flix_media_data', JSON.stringify(playPayload));
+            sessionStorage.setItem(STORAGE_KEYS.SESSION_PLAY, JSON.stringify(playPayload));
             window.location.href = '/unlock';
         }
 
         function updateThemeUI(isDark) {
             const htmlTag = document.documentElement;
             const themeIcon = document.getElementById('theme-icon');
-
             if (isDark) {
                 htmlTag.classList.add('dark');
-                if (themeIcon) themeIcon.className = 'fas fa-sun text-amber-400 text-sm';
+                if (themeIcon) themeIcon.className = 'fas fa-sun text-amber-400 text-xs';
             } else {
                 htmlTag.classList.remove('dark');
-                if (themeIcon) themeIcon.className = 'fas fa-moon text-slate-700 text-sm';
+                if (themeIcon) themeIcon.className = 'fas fa-moon text-slate-700 text-xs';
             }
         }
 
         function toggleTheme() {
             const isDark = document.documentElement.classList.contains('dark');
-            const newTheme = !isDark;
-            localStorage.setItem('flix_theme', newTheme ? 'dark' : 'light');
-            updateThemeUI(newTheme);
-        }
-
-        function toggleOverview() {
-            const el = document.getElementById('v-overview');
-            const btn = document.getElementById('toggle-overview-btn');
-            const isClamped = el.classList.contains('line-clamp-3');
-            if (isClamped) {
-                el.classList.remove('line-clamp-3', 'sm:line-clamp-4');
-                btn.innerText = 'Show less';
-            } else {
-                el.classList.add('line-clamp-3', 'sm:line-clamp-4');
-                btn.innerText = 'Read more';
-            }
+            const nextTheme = !isDark;
+            localStorage.setItem(STORAGE_KEYS.THEME, nextTheme ? 'dark' : 'light');
+            updateThemeUI(nextTheme);
         }
 
         function scrollContainer(id, offset) {
@@ -435,55 +434,51 @@
 
         function enableDragScroll(element) {
             if (!element) return;
-            let isDown = false, startX = 0, scrollLeft = 0;
+            let isDown = false, startX, scrollLeft;
 
             element.addEventListener('mousedown', (e) => {
                 isDown = true;
-                isDraggingScroll = false;
-                element.classList.add('is-dragging');
                 startX = e.pageX - element.offsetLeft;
                 scrollLeft = element.scrollLeft;
             });
-
-            const stopDrag = () => {
-                if (!isDown) return;
-                isDown = false;
-                element.classList.remove('is-dragging');
-                setTimeout(() => { isDraggingScroll = false; }, 50);
-            };
-
-            element.addEventListener('mouseleave', stopDrag);
-            element.addEventListener('mouseup', stopDrag);
+            element.addEventListener('mouseleave', () => isDown = false);
+            element.addEventListener('mouseup', () => isDown = false);
             element.addEventListener('mousemove', (e) => {
                 if (!isDown) return;
                 e.preventDefault();
                 const x = e.pageX - element.offsetLeft;
-                const walk = x - startX;
-                if (Math.abs(walk) > 6) {
-                    isDraggingScroll = true;
-                }
-                element.scrollLeft = scrollLeft - walk * 1.6;
+                element.scrollLeft = scrollLeft - (x - startX) * 1.6;
             });
         }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (!nav) return;
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-slate-50/90', 'dark:bg-slatebase/90', 'backdrop-blur-xl', 'border-slate-200/80', 'dark:border-white/10');
+                nav.classList.remove('border-transparent');
+            } else {
+                nav.classList.remove('bg-slate-50/90', 'dark:bg-slatebase/90', 'backdrop-blur-xl', 'border-slate-200/80', 'dark:border-white/10');
+                nav.classList.add('border-transparent');
+            }
+        });
 
         function initSearchInput() {
             const input = document.getElementById('search-input');
             const clearBtn = document.getElementById('clear-search-btn');
-
             if (!input) return;
 
             input.addEventListener('input', (e) => {
                 const query = e.target.value.trim();
                 if (query.length > 0) {
-                    if (clearBtn) clearBtn.classList.remove('hidden');
+                    clearBtn?.classList.remove('hidden');
                 } else {
-                    if (clearBtn) clearBtn.classList.add('hidden');
+                    clearBtn?.classList.add('hidden');
                     closeSearchModal();
                     return;
                 }
-
                 clearTimeout(searchDebounce);
-                searchDebounce = setTimeout(() => performSearch(query), 400);
+                searchDebounce = setTimeout(() => performSearch(query), 350);
             });
         }
 
@@ -491,7 +486,7 @@
             const input = document.getElementById('search-input');
             const clearBtn = document.getElementById('clear-search-btn');
             if (input) input.value = '';
-            if (clearBtn) clearBtn.classList.add('hidden');
+            clearBtn?.classList.add('hidden');
             closeSearchModal();
         }
 
@@ -499,9 +494,8 @@
             const grid = document.getElementById('search-results-grid');
             const label = document.getElementById('search-query-label');
 
-            label.innerText = `Searching for "${query}"...`;
-            grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-500 dark:text-gray-400 font-bold text-xs"><i class="fas fa-spinner fa-spin text-brand-500 dark:text-brand-400 mr-1.5"></i> Querying TMDB Database...</div>';
-
+            label.innerText = `Searching "${query}"...`;
+            grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-400 font-medium text-xs"><i class="fas fa-circle-notch fa-spin text-brand-400 mr-1.5"></i>Searching...</div>';
             openSearchModal();
 
             try {
@@ -509,6 +503,7 @@
                     const directId = parseInt(query, 10);
                     let foundItem = null;
                     let mediaType = 'tv';
+
                     try {
                         const tvRes = await fetch(`${API.BASE}/tv/${directId}?api_key=${API.KEY}`);
                         const tvData = await tvRes.json();
@@ -516,7 +511,7 @@
                             foundItem = tvData;
                             mediaType = 'tv';
                         }
-                    } catch(err) {}
+                    } catch (_) {}
 
                     if (!foundItem) {
                         try {
@@ -526,29 +521,12 @@
                                 foundItem = movieData;
                                 mediaType = 'movie';
                             }
-                        } catch(err) {}
+                        } catch (_) {}
                     }
 
                     if (foundItem) {
-                        const title = foundItem.title || foundItem.name || 'Untitled';
-                        const year = (foundItem.release_date || foundItem.first_air_date || '----').split('-')[0];
-                        const poster = foundItem.poster_path ? `${API.IMG}${foundItem.poster_path}` : 'https://placehold.co/200x300/1e293b/ffffff?text=No+Poster';
-                        const rating = foundItem.vote_average ? foundItem.vote_average.toFixed(1) : 'N/A';
-
-                        label.innerText = `Found direct TMDB ID match`;
-                        grid.innerHTML = `
-                            <div onclick="selectSearchResult('${mediaType}', '${foundItem.id}')" class="bg-slate-100 dark:bg-black/40 border border-brand-500 dark:border-brand-400 rounded-xl overflow-hidden cursor-pointer hover:scale-[1.03] transition-all group card-active">
-                                <div class="relative aspect-[2/3] bg-slate-900">
-                                    <img src="${poster}" class="w-full h-full object-cover" loading="lazy">
-                                    <div class="absolute top-2 left-2 bg-brand-400 text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase">${mediaType} (${directId})</div>
-                                    <div class="absolute bottom-2 right-2 bg-black/80 text-amber-400 text-[10px] font-bold px-1.5 py-0.5 rounded"><i class="fas fa-star text-[8px]"></i> ${rating}</div>
-                                </div>
-                                <div class="p-2.5">
-                                    <h3 class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-brand-500 dark:group-hover:text-brand-400">${title}</h3>
-                                    <p class="text-[10px] text-slate-500 dark:text-gray-400 mt-0.5">${year}</p>
-                                </div>
-                            </div>
-                        `;
+                        label.innerText = `TMDB ID #${directId}`;
+                        grid.innerHTML = renderSearchCard(foundItem, mediaType, true);
                         return;
                     }
                 }
@@ -558,310 +536,362 @@
                 const results = (data.results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv');
 
                 if (results.length === 0) {
-                    grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-500 dark:text-gray-400 font-semibold text-xs">No movies or series found for this title or ID.</div>';
+                    grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-400 font-medium text-xs">No results found.</div>';
                     return;
                 }
 
-                label.innerText = `Showing ${results.length} results for "${query}"`;
-                grid.innerHTML = results.map(item => {
-                    const title = item.title || item.name || 'Untitled';
-                    const year = (item.release_date || item.first_air_date || '----').split('-')[0];
-                    const poster = item.poster_path ? `${API.IMG}${item.poster_path}` : 'https://placehold.co/200x300/1e293b/ffffff?text=No+Poster';
-                    const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
-
-                    return `
-                        <div onclick="selectSearchResult('${item.media_type}', '${item.id}')" class="bg-slate-100 dark:bg-black/40 border border-slate-200 dark:border-white/10 hover:border-brand-400 rounded-xl overflow-hidden cursor-pointer hover:scale-[1.03] transition-all group">
-                            <div class="relative aspect-[2/3] bg-slate-900">
-                                <img src="${poster}" class="w-full h-full object-cover" loading="lazy">
-                                <div class="absolute top-2 left-2 bg-brand-400 text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase">${item.media_type}</div>
-                                <div class="absolute bottom-2 right-2 bg-black/80 text-amber-400 text-[10px] font-bold px-1.5 py-0.5 rounded"><i class="fas fa-star text-[8px]"></i> ${rating}</div>
-                            </div>
-                            <div class="p-2.5">
-                                <h3 class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-brand-500 dark:group-hover:text-brand-400">${title}</h3>
-                                <p class="text-[10px] text-slate-500 dark:text-gray-400 mt-0.5">${year}</p>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            } catch (err) {
-                grid.innerHTML = '<div class="col-span-full py-10 text-center text-red-500 dark:text-red-400 font-semibold text-xs">Failed to query TMDB database. Please check connection.</div>';
+                label.innerText = `Results for "${query}"`;
+                grid.innerHTML = results.map(item => renderSearchCard(item, item.media_type, false)).join('');
+            } catch (_) {
+                grid.innerHTML = '<div class="col-span-full py-8 text-center text-rose-400 font-medium text-xs">Network error.</div>';
             }
+        }
+
+        function renderSearchCard(item, mediaType, isDirect) {
+            const title = item.title || item.name || 'Untitled';
+            const year = (item.release_date || item.first_air_date || '----').split('-')[0];
+            const poster = item.poster_path ? `${API.IMG}${item.poster_path}` : 'https://placehold.co/300x450/1e293b/38bdf8?text=No+Poster';
+            const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
+
+            return `
+                <div onclick="selectSearchResult('${mediaType}', '${item.id}')" class="bg-slate-50 dark:bg-slatepanel border ${isDirect ? 'border-brand-400 video-card-active' : 'border-slate-200 dark:border-white/10'} rounded-xl overflow-hidden cursor-pointer hover:-translate-y-0.5 transition-all group">
+                    <div class="relative aspect-[2/3] bg-slatebase overflow-hidden">
+                        <img src="${poster}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                        <span class="absolute top-1.5 left-1.5 bg-brand-400 text-slate-950 text-[8px] font-black px-1.5 py-0.5 rounded uppercase">${mediaType}</span>
+                        <span class="absolute bottom-1.5 right-1.5 bg-slatebase/85 text-amber-300 text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5"><i class="fas fa-star text-[7px] text-amber-400"></i>${rating}</span>
+                    </div>
+                    <div class="p-2">
+                        <h3 class="text-[11px] font-bold text-slate-900 dark:text-white truncate group-hover:text-brand-400">${title}</h3>
+                        <p class="text-[9px] text-slate-500 mt-0.5">${year}</p>
+                    </div>
+                </div>
+            `;
         }
 
         function openSearchModal() {
             const modal = document.getElementById('search-modal');
             modal.classList.remove('hidden');
-            setTimeout(() => {
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
                 modal.classList.remove('opacity-0');
                 modal.classList.add('opacity-100');
-            }, 10);
+            });
         }
 
         function closeSearchModal() {
             const modal = document.getElementById('search-modal');
             modal.classList.remove('opacity-100');
             modal.classList.add('opacity-0');
-            setTimeout(() => modal.classList.add('hidden'), 300);
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 180);
         }
 
         function selectSearchResult(type, id) {
             closeSearchModal();
-            scrollToTopInstant();
-            const cleanPath = type === 'movie' ? `/movie/${id}` : `/tv/${id}/1/1`;
-            window.history.pushState({}, '', cleanPath);
-            loadMediaDetail(type, id, 1, 1);
+            const saved = getSavedWatchState(type, id);
+            const s = saved ? saved.s : 1;
+            const e = saved ? saved.e : 1;
+            window.location.href = `/${type}/${id}/${s}/${e}`;
         }
 
         function parseCleanPath() {
             const pathParts = window.location.pathname.split('/').filter(Boolean);
             let type = 'tv';
-            let id = '549'; 
-            let s = 26;
-            let e = 1;
+            let id = '27181';
+            let s = null;
+            let e = null;
 
-            if (pathParts.length >= 2 && (pathParts[0] === 'tv' || pathParts[0] === 'movie')) {
-                type = pathParts[0];
+            if (pathParts.length >= 2) {
+                type = pathParts[0] === 'movie' ? 'movie' : 'tv';
                 id = pathParts[1];
-                if (pathParts.length >= 3) s = parseInt(pathParts[2]) || 1;
-                if (pathParts.length >= 4) e = parseInt(pathParts[3]) || 1;
+                if (pathParts.length >= 3) s = parseInt(pathParts[2], 10) || null;
+                if (pathParts.length >= 4) e = parseInt(pathParts[3], 10) || null;
             } else {
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('id')) {
-                    type = params.get('type') === 'movie' ? 'movie' : 'tv';
+                    type = params.get('type') || 'tv';
                     id = params.get('id');
-                    s = parseInt(params.get('s')) || 1;
-                    e = parseInt(params.get('e')) || 1;
+                    s = params.get('s') ? parseInt(params.get('s'), 10) : null;
+                    e = params.get('e') ? parseInt(params.get('e'), 10) : null;
+                }
+            }
+
+            if (!s || !e) {
+                const saved = getSavedWatchState(type, id);
+                if (saved) {
+                    s = s || saved.s;
+                    e = e || saved.e;
+                } else {
+                    s = s || (id === '27181' ? 24 : 1);
+                    e = e || (id === '27181' ? 126 : 1);
                 }
             }
 
             return { type, id, s, e };
         }
 
+        function revealSmoothly() {
+            const mainEl = document.getElementById('main-content');
+            const bgEl = document.getElementById('backdrop-container');
+            requestAnimationFrame(() => {
+                if (bgEl) bgEl.classList.remove('opacity-0');
+                if (mainEl) mainEl.classList.remove('opacity-0');
+            });
+        }
+
         async function loadMediaDetail(type, id, targetSeason = null, targetEpisode = null) {
             currentType = type;
             currentId = id;
-            scrollToTopInstant();
+            cachedEpisodesList = [];
 
             document.getElementById('tv-layout').classList.add('hidden');
-            const statusViewer = document.getElementById('status-viewer');
-            statusViewer.classList.remove('inline-flex');
-            statusViewer.classList.add('hidden');
+            document.getElementById('status-viewer').classList.add('hidden');
 
             try {
                 const res = await fetch(`${API.BASE}/${type}/${id}?api_key=${API.KEY}`);
-                if (!res.ok) throw new Error("TMDB Record not found");
+                if (!res.ok) throw new Error("Not found");
                 const data = await res.json();
-                
-                if(data.success === false) {
-                    throw new Error(data.status_message || "Invalid TMDB ID");
-                }
+                if (data.success === false) throw new Error("Invalid ID");
 
                 cachedTvData = data;
-                mainPosterUrl = data.backdrop_path ? `${API.FULL}${data.backdrop_path}` : (data.poster_path ? `${API.FULL}${data.poster_path}` : 'https://placehold.co/1280x720/0b0f17/ffffff?text=No+Backdrop');
-                
-                const titleName = data.title || data.name;
-                document.title = `${titleName} — FLIX`;
-                
-                updateFacebookOpenGraph(titleName, data.overview, mainPosterUrl);
+                const title = data.title || data.name || 'Untitled';
+                mainBackdropUrl = data.backdrop_path ? `${API.FULL}${data.backdrop_path}` : (data.poster_path ? `${API.FULL}${data.poster_path}` : 'https://placehold.co/1280x720/1e293b/38bdf8?text=AIR');
+                mainPosterUrl = data.poster_path ? `${API.IMG}${data.poster_path}` : mainBackdropUrl;
 
-                document.getElementById('backdrop-container').style.backgroundImage = `url(${mainPosterUrl})`;
-                document.getElementById('v-title').innerText = titleName;
-                
+                const resolvedShowRuntime = data.runtime || (data.episode_run_time && data.episode_run_time.length > 0 ? data.episode_run_time[0] : 45);
+                defaultShowRuntimeMins = Number(resolvedShowRuntime) > 0 ? Number(resolvedShowRuntime) : 45;
+
+                document.title = `${title} - live`;
+                document.getElementById('backdrop-container').style.backgroundImage = `url('${mainBackdropUrl}')`;
+                document.getElementById('v-poster').src = mainPosterUrl;
+                document.getElementById('v-poster').alt = title;
+                document.getElementById('v-title').innerText = title;
+
                 const voteAvg = data.vote_average ? data.vote_average.toFixed(1) : '8.0';
-                document.getElementById('v-rating').innerHTML = `<i class="fas fa-star text-amber-500 dark:text-amber-400 text-xs"></i><span class="font-extrabold text-xs sm:text-sm tracking-tight">${voteAvg}</span>`;
-                
-                const releaseYear = (data.release_date || data.first_air_date || '2024').split('-')[0];
-                document.getElementById('v-year').innerHTML = `<i class="far fa-calendar-alt text-brand-500 dark:text-brand-400 text-xs"></i><span>${releaseYear}</span>`;
-                
-                const runtimeVal = data.runtime || (data.episode_run_time && data.episode_run_time.length > 0 ? data.episode_run_time[0] : 60);
-                document.getElementById('v-runtime').innerHTML = `<i class="far fa-clock text-brand-500 dark:text-brand-400 text-xs"></i><span>${runtimeVal} min</span>`;
+                document.getElementById('v-rating').innerHTML = `<i class="fas fa-star text-amber-400 text-[10px]"></i><span>${voteAvg}</span>`;
 
-                const genresEl = document.getElementById('v-genres');
-                if (data.genres && data.genres.length > 0) {
-                    genresEl.innerHTML = data.genres.slice(0, 4).map(g => 
-                        `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-white/10">${g.name}</span>`
-                    ).join('');
-                } else {
-                    genresEl.innerHTML = '';
-                }
-                
-                mainOverview = data.overview || "No description available for this TMDB entry.";
-                setOverviewText(mainOverview);
+                const releaseYear = (data.release_date || data.first_air_date || '2026').split('-')[0];
+                document.getElementById('v-year').innerHTML = `<i class="far fa-calendar text-brand-500 dark:text-brand-400 text-[10px]"></i><span>${releaseYear}</span>`;
 
-                if (type === 'movie') {
-                    statusViewer.classList.remove('hidden');
-                    statusViewer.classList.add('inline-flex');
-                    document.getElementById('current-ep-label').innerText = 'FULL MOVIE — HD';
-                } else if (type === 'tv' && data.seasons) {
+                document.getElementById('v-runtime').innerHTML = `<i class="far fa-clock text-brand-500 dark:text-brand-400 text-[10px]"></i><span>${defaultShowRuntimeMins}m</span>`;
+
+                mainOverview = data.overview || "No synopsis available for this title.";
+
+                if (type === 'tv' && data.seasons) {
                     document.getElementById('tv-layout').classList.remove('hidden');
-                    statusViewer.classList.remove('hidden');
-                    statusViewer.classList.add('inline-flex');
+                    document.getElementById('status-viewer').classList.remove('hidden');
                     renderSeasonPills(data, id, targetSeason, targetEpisode);
-                }
-
-                scrollToTopInstant();
-            } catch(e) {
-                console.warn("TMDB fetch error, falling back to default ID:", e);
-                if (id !== '549') {
-                    loadMediaDetail('tv', '549', 26, 1);
                 } else {
-                    document.getElementById('v-title').innerText = "TMDB Connection Error";
-                    setOverviewText("Unable to fetch requested TMDB ID. Please verify your connection or search for another movie/series ID.");
+                    document.getElementById('status-viewer').classList.remove('hidden');
+                    document.getElementById('current-ep-label').innerText = 'MOVIE • HD';
+                    document.getElementById('ep-subtitle-pill').classList.add('hidden');
+                    document.getElementById('overview-scope-label').innerText = 'Synopsis';
+                    document.getElementById('ep-air-date').innerText = data.release_date || '';
+                    document.getElementById('v-overview').innerText = mainOverview;
                 }
+            } catch (_) {
+                if (id !== '27181') {
+                    loadMediaDetail('tv', '27181', 24, 126);
+                } else {
+                    document.getElementById('v-title').innerText = "Unavailable";
+                    document.getElementById('overview-scope-label').innerText = "Notice";
+                    document.getElementById('v-overview').innerText = "Unable to load media details.";
+                }
+            } finally {
+                revealSmoothly();
             }
         }
 
-        function setOverviewText(text) {
-            const el = document.getElementById('v-overview');
-            const btn = document.getElementById('toggle-overview-btn');
-            el.classList.add('line-clamp-3', 'sm:line-clamp-4');
-            el.innerText = text;
-            btn.innerText = 'Read more';
-            if (text.length > 220) {
-                btn.classList.remove('hidden');
-            } else {
-                btn.classList.add('hidden');
-            }
-        }
-
+        /* SEASONS: Poster Cards */
         function renderSeasonPills(data, tvId, targetSeason, targetEpisode) {
             const container = document.getElementById('season-pills');
+            const badge = document.getElementById('season-count-badge');
             const seasons = data.seasons || [];
             const valid = seasons.filter(s => s.season_number > 0).sort((a, b) => b.season_number - a.season_number);
-            if(valid.length === 0) return;
+            if (valid.length === 0) return;
 
-            let activeSNum = targetSeason ? parseInt(targetSeason) : valid[0].season_number;
-            if (!valid.some(s => s.season_number === activeSNum)) {
-                activeSNum = valid[0].season_number;
-            }
+            if (badge) badge.innerText = `${valid.length} Seasons`;
+
+            const activeSNum = targetSeason ? parseInt(targetSeason, 10) : valid[0].season_number;
             currentSNum = activeSNum;
-
-            const mainPoster = data.poster_path ? `${API.IMG}${data.poster_path}` : mainPosterUrl;
 
             container.innerHTML = valid.map((s) => {
                 const isActive = s.season_number === activeSNum;
                 const isLatest = s.season_number === valid[0].season_number;
-                const posterImg = s.poster_path ? `${API.IMG}${s.poster_path}` : mainPoster;
+                const posterImg = s.poster_path ? `${API.IMG}${s.poster_path}` : mainPosterUrl;
 
                 return `
-                    <div id="season-card-${s.season_number}" onclick="selectSeason(${tvId}, ${s.season_number})" class="snap-start flex-none w-[112px] sm:w-[132px] bg-slate-900 rounded-xl overflow-hidden cursor-pointer border-2 ${isActive ? 'border-brand-400 card-active' : 'border-slate-300/50 dark:border-white/15 hover:border-brand-400/60'} transition-all group">
-                        <div class="relative w-full aspect-[2/3] bg-black overflow-hidden">
-                            <img src="${posterImg}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 pointer-events-none" loading="lazy">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent"></div>
-                            ${isLatest ? '<span class="absolute top-1.5 left-1.5 bg-brand-400 text-slate-950 text-[8px] font-black px-1.5 py-0.5 rounded uppercase shadow">Latest</span>' : ''}
-                            <div class="absolute bottom-2 left-1.5 right-1.5 text-center">
-                                <span class="text-xs font-black ${isActive ? 'text-brand-400' : 'text-white'} truncate block">Season ${s.season_number}</span>
-                                <span class="text-[10px] text-gray-300 font-semibold">${s.episode_count || 0} Eps</span>
+                    <div onclick="selectSeason(${tvId}, ${s.season_number})" class="snap-start flex-none w-[96px] sm:w-[116px] bg-white dark:bg-slatecard rounded-xl overflow-hidden cursor-pointer border ${isActive ? 'border-brand-400 season-poster-active' : 'border-slate-200 dark:border-white/15 hover:border-brand-400/60'} transition-all duration-300 group shadow-sm">
+                        <div class="relative w-full aspect-[2/3] bg-slatepanel overflow-hidden">
+                            <img src="${posterImg}" onerror="this.src='${mainPosterUrl}'" alt="Season ${s.season_number}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out brightness-105" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slatebase/90 via-slatebase/20 to-transparent"></div>
+                            ${isLatest ? '<span class="absolute top-1.5 left-1.5 bg-brand-400 text-slate-950 text-[7px] font-black px-1.5 py-0.5 rounded uppercase">New</span>' : ''}
+                            <div class="absolute bottom-1.5 inset-x-1.5 text-center">
+                                <span class="text-[11px] font-extrabold ${isActive ? 'text-brand-300' : 'text-white'} block truncate">Season ${s.season_number}</span>
+                                <span class="text-[9px] text-slate-200 font-semibold">${s.episode_count || 0} Eps</span>
                             </div>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            setTimeout(() => {
-                centerCardHorizontally(`season-card-${activeSNum}`, 'season-pills');
-            }, 80);
-
             loadEpisodes(tvId, activeSNum, targetEpisode);
         }
 
         function selectSeason(tvId, sNum) {
-            if (isDraggingScroll) return;
             currentSNum = sNum;
-            const newCleanPath = `/tv/${tvId}/${sNum}/1`;
-            window.history.pushState({}, '', newCleanPath);
-
-            if (cachedTvData && cachedTvData.seasons) {
-                renderSeasonPills(cachedTvData, tvId, sNum, 1);
-            }
+            saveWatchState(currentType, tvId, sNum, 1);
+            window.location.href = `/tv/${tvId}/${sNum}/1`;
         }
 
         async function loadEpisodes(tvId, sNum, targetEpisode) {
             const scroll = document.getElementById('episode-scroll');
-            scroll.innerHTML = '<div class="text-slate-500 dark:text-gray-400 w-full text-center font-bold text-xs py-6"><i class="fas fa-spinner fa-spin text-brand-500 dark:text-brand-400 mr-1.5"></i> Loading episodes from TMDB...</div>';
-            
+            const epBadge = document.getElementById('episode-count-badge');
+            scroll.innerHTML = '<div class="w-full py-6 text-center text-slate-400 font-medium text-xs"><i class="fas fa-circle-notch fa-spin text-brand-400 mr-1.5"></i>Loading episodes...</div>';
+
             try {
                 const res = await fetch(`${API.BASE}/tv/${tvId}/season/${sNum}?api_key=${API.KEY}`);
-                if (!res.ok) throw new Error("Season not found");
+                if (!res.ok) throw new Error("Not found");
                 const data = await res.json();
-                
-                if(!data.episodes || data.episodes.length === 0) {
-                    scroll.innerHTML = '<div class="text-slate-500 dark:text-gray-400 py-6 text-center w-full text-xs font-bold">No episodes found for this season.</div>';
+
+                if (!data.episodes || data.episodes.length === 0) {
+                    cachedEpisodesList = [];
+                    if (epBadge) epBadge.innerText = '0 Episodes';
+                    scroll.innerHTML = '<div class="w-full py-6 text-center text-slate-400 font-medium text-xs">No episodes available.</div>';
                     return;
                 }
 
-                let activeENum = targetEpisode ? parseInt(targetEpisode) : data.episodes[0].episode_number;
+                cachedEpisodesList = data.episodes;
+                if (epBadge) epBadge.innerText = `${data.episodes.length} Videos`;
+
+                let activeENum = targetEpisode ? parseInt(targetEpisode, 10) : data.episodes[0].episode_number;
                 if (!data.episodes.some(e => e.episode_number === activeENum)) {
                     activeENum = data.episodes[0].episode_number;
                 }
                 currentEpNum = activeENum;
+                saveWatchState(currentType, tvId, sNum, activeENum);
 
-                scroll.innerHTML = data.episodes.map((ep) => {
-                    const finalThumb = ep.still_path ? (API.IMG + ep.still_path) : mainPosterUrl;
-                    const isActiveEp = ep.episode_number === activeENum;
-                    const epRuntime = ep.runtime ? `${ep.runtime} min` : '60 min';
+                renderEpisodeCards(tvId, sNum, activeENum);
 
-                    return `
-                        <div id="ep-card-${ep.episode_number}" class="snap-start card-item flex-none w-[190px] sm:w-[230px] bg-white dark:bg-surface rounded-xl overflow-hidden cursor-pointer border-2 ${isActiveEp ? 'border-brand-400 card-active' : 'border-slate-200 dark:border-white/10 hover:border-brand-400/60'} shadow-sm transition-all group" 
-                             onclick="selectEpisode(${tvId}, ${sNum}, ${ep.episode_number})">
-                            <div class="relative w-full aspect-video bg-slate-900 overflow-hidden">
-                                <img src="${finalThumb}" onerror="this.src='${mainPosterUrl}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 pointer-events-none" loading="lazy">
-                                <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/15 transition-colors">
-                                    <div class="w-8 h-8 rounded-full bg-brand-400 text-slate-950 flex items-center justify-center pl-0.5 shadow-lg group-hover:scale-110 transition-transform">
-                                        <i class="fas fa-play text-[10px]"></i>
-                                    </div>
-                                </div>
-                                <div class="absolute top-1.5 left-1.5 bg-brand-400 text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded shadow">EP ${ep.episode_number}</div>
-                                <div class="absolute bottom-1.5 right-1.5 bg-black/75 backdrop-blur-md text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${epRuntime}</div>
-                            </div>
-                            <div class="p-2.5 pointer-events-none">
-                                <h3 class="text-xs font-bold ${isActiveEp ? 'text-brand-600 dark:text-brand-400' : 'text-slate-900 dark:text-white'} truncate">${ep.name || `Episode ${ep.episode_number}`}</h3>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                setTimeout(() => {
-                    centerCardHorizontally(`ep-card-${activeENum}`, 'episode-scroll');
-                }, 80);
-                
                 const activeEpData = data.episodes.find(e => e.episode_number === activeENum) || data.episodes[0];
-                updateEpisodeDetail(activeENum, activeEpData.still_path, activeEpData.overview);
-            } catch(e) {
-                scroll.innerHTML = '<div class="text-slate-500 dark:text-gray-400 py-6 text-center w-full text-xs font-bold">Failed to load season episodes.</div>';
+                applyEpisodeDetails(activeEpData);
+
+                requestAnimationFrame(() => {
+                    const activeEl = scroll.querySelector('[data-active="true"]');
+                    if (activeEl) {
+                        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                });
+            } catch (_) {
+                scroll.innerHTML = '<div class="w-full py-6 text-center text-slate-400 font-medium text-xs">Failed to load episodes.</div>';
             }
         }
 
-        function selectEpisode(tvId, sNum, epNum) {
-            if (isDraggingScroll) return;
-            currentEpNum = epNum;
-            redirectToFlix(epNum);
+        /* EPISODES: Authentic 16:9 Video Player Cards */
+        function renderEpisodeCards(tvId, sNum, activeENum) {
+            const scroll = document.getElementById('episode-scroll');
+            scroll.innerHTML = cachedEpisodesList.map((ep, idx) => {
+                const thumb = ep.still_path ? `${API.IMG}${ep.still_path}` : mainBackdropUrl;
+                const isActiveEp = Number(ep.episode_number) === Number(activeENum);
+                const epMins = resolveEpisodeMinutes(ep);
+                const timestampLabel = formatVideoTimestamp(epMins);
+                const staggerDelay = Math.min(idx * 35, 350);
+
+                return `
+                    <div data-active="${isActiveEp}" style="animation-delay: ${staggerDelay}ms;" onclick="handleEpisodeReload(${tvId}, ${sNum}, ${ep.episode_number})" class="smooth-enter snap-start flex-none w-[210px] sm:w-[250px] bg-white dark:bg-slatecard rounded-xl overflow-hidden cursor-pointer border ${isActiveEp ? 'border-brand-400 video-card-active' : 'border-slate-200 dark:border-white/15 hover:border-brand-400/60'} transition-all duration-300 group shadow-sm">
+                        
+                        <div class="relative w-full aspect-video bg-slatepanel overflow-hidden">
+                            <img src="${thumb}" onerror="this.src='${mainBackdropUrl}'" alt="Episode ${ep.episode_number}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out brightness-110" loading="lazy">
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-slatebase/75 via-transparent to-slatebase/20"></div>
+
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-9 h-9 rounded-full ${isActiveEp ? 'bg-brand-400 text-slate-950 scale-105' : 'bg-slatebase/75 text-white border border-white/30 group-hover:bg-brand-400 group-hover:text-slate-950 group-hover:border-transparent'} backdrop-blur-md flex items-center justify-center pl-0.5 shadow-lg transition-all duration-200">
+                                    <i class="fas fa-play text-[10px]"></i>
+                                </div>
+                            </div>
+
+                            <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-slatebase/80 backdrop-blur-md border border-white/15 text-[9px] font-black tracking-wide ${isActiveEp ? 'text-brand-400' : 'text-white'}">
+                                EP ${ep.episode_number}
+                            </span>
+
+                            ${isActiveEp ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-red-600 text-white text-[8px] font-black uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>Selected</span>' : ''}
+
+                            ${timestampLabel ? `<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-slatebase/85 text-white text-[9px] font-mono font-bold">${timestampLabel}</span>` : ''}
+
+                            <div class="absolute bottom-0 inset-x-0 h-1 bg-white/25">
+                                <div class="h-full ${isActiveEp ? 'w-full bg-brand-400' : 'w-0 group-hover:w-1/3 bg-brand-400/80'} transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5">
+                            <h3 class="text-xs font-extrabold ${isActiveEp ? 'text-brand-500 dark:text-brand-400' : 'text-slate-900 dark:text-white group-hover:text-brand-400'} truncate transition-colors">
+                                ${ep.episode_number}. ${ep.name || `Episode ${ep.episode_number}`}
+                            </h3>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5 font-medium">
+                                ${epMins} min${ep.air_date ? ` • ${ep.air_date}` : ''}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
-        function updateEpisodeDetail(epNum, stillPath, overview) {
+        function handleEpisodeReload(tvId, sNum, epNum) {
+            const nextS = Number(sNum);
+            const nextE = Number(epNum);
+            saveWatchState(currentType, tvId, nextS, nextE);
+            window.location.href = `/tv/${tvId}/${nextS}/${nextE}`;
+        }
+
+        function applyEpisodeDetails(epData) {
+            if (!epData) return;
+            const epNum = Number(epData.episode_number);
             currentEpNum = epNum;
-            currentStillPath = stillPath;
 
             const label = document.getElementById('current-ep-label');
-            if (label) label.innerText = `SEASON ${currentSNum} — EPISODE ${epNum}`;
+            if (label) label.innerText = `S${currentSNum} • E${epNum}`;
 
-            const finalOverview = overview && overview.trim().length > 0 ? overview : mainOverview;
-            setOverviewText(finalOverview);
+            const subPill = document.getElementById('ep-subtitle-pill');
+            if (subPill) {
+                if (epData.name) {
+                    subPill.innerText = epData.name;
+                    subPill.classList.remove('hidden');
+                } else {
+                    subPill.classList.add('hidden');
+                }
+            }
+
+            const scopeEl = document.getElementById('overview-scope-label');
+            if (scopeEl) {
+                scopeEl.innerText = `Season ${currentSNum} • Episode ${epNum}`;
+            }
+
+            const airDateEl = document.getElementById('ep-air-date');
+            if (airDateEl) {
+                airDateEl.innerText = epData.air_date ? `• ${epData.air_date}` : '';
+            }
+
+            const overviewEl = document.getElementById('v-overview');
+            if (overviewEl) {
+                const hasEpOverview = epData.overview && epData.overview.trim().length > 0;
+                overviewEl.innerText = hasEpOverview ? epData.overview.trim() : mainOverview;
+            }
+
+            const epMins = resolveEpisodeMinutes(epData);
+            document.getElementById('v-runtime').innerHTML = `<i class="far fa-clock text-brand-500 dark:text-brand-400 text-[10px]"></i><span>${epMins}m</span>`;
 
             const bgContainer = document.getElementById('backdrop-container');
             if (bgContainer) {
-                if (stillPath && stillPath.length > 5) bgContainer.style.backgroundImage = `url('${API.FULL}${stillPath}')`;
-                else if (mainPosterUrl) bgContainer.style.backgroundImage = `url('${mainPosterUrl}')`;
+                const bgUrl = (epData.still_path && epData.still_path.length > 5) ? `${API.FULL}${epData.still_path}` : mainBackdropUrl;
+                if (bgUrl) bgContainer.style.backgroundImage = `url('${bgUrl}')`;
             }
         }
 
         async function init() {
-            if ('scrollRestoration' in history) {
-                history.scrollRestoration = 'manual';
-            }
-            scrollToTopInstant();
-
-            const savedTheme = localStorage.getItem('flix_theme');
+            const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
             updateThemeUI(savedTheme !== null ? savedTheme === 'dark' : true);
 
             enableDragScroll(document.getElementById('season-pills'));
@@ -870,7 +900,6 @@
 
             const route = parseCleanPath();
             await loadMediaDetail(route.type, route.id, route.s, route.e);
-            setTimeout(scrollToTopInstant, 120);
 
             window.addEventListener('popstate', () => {
                 const r = parseCleanPath();
@@ -879,18 +908,14 @@
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeSearchModal();
-            }
+            if (e.key === 'Escape') closeSearchModal();
         });
 
         window.addEventListener('DOMContentLoaded', init);
-        window.addEventListener('load', scrollToTopInstant);
     </script>
-</body>
 <!-- Histats.com  START  (aync)-->
 <script type="text/javascript">var _Hasync= _Hasync|| [];
-_Hasync.push(['Histats.start', '1,4960036,4,0,0,0,00010000']);
+_Hasync.push(['Histats.start', '1,5065396,4,0,0,0,00010000']);
 _Hasync.push(['Histats.fasi', '1']);
 _Hasync.push(['Histats.track_hits', '']);
 (function() {
@@ -898,6 +923,6 @@ var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async
 hs.src = ('//s10.histats.com/js15_as.js');
 (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
 })();</script>
-<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4960036&101" alt="traffic analysis" border="0"></a></noscript>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5065396&101" alt="web site hit counter" border="0"></a></noscript>
 <!-- Histats.com  END  -->
 </html>
