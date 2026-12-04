@@ -2,14 +2,19 @@
 <html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Flix — HOME</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AIR.LIVE — Watch Movies & TV Series</title>
+    <meta name="description" content="Stream trending movies and popular TV series in high definition on AIR.LIVE.">
     
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100' height='100' rx='25' fill='%2305070c'/><path d='M32 25 L68 50 L32 75 Z' fill='url(%23g)'/></svg>">
+    <!-- Chrome & Browser Tab Icon: AIR -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='airGrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230b1120'/><rect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='3'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Outfit, Plus Jakarta Sans, Arial, sans-serif' font-weight='900' font-size='36' letter-spacing='-1' fill='url(%23airGrad)'>AIR</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='airGrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230b1120'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Outfit, Plus Jakarta Sans, Arial, sans-serif' font-weight='900' font-size='36' letter-spacing='-1' fill='url(%23airGrad)'>AIR</text></svg>">
     
     <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Tailwind CSS Framework -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,13 +29,15 @@
                     },
                     colors: {
                         brand: {
+                            300: '#7dd3fc',
                             400: '#38bdf8',
                             500: '#0ea5e9',
                             600: '#0284c7',
                             DEFAULT: '#0ea5e9',
                         },
-                        surface: '#0b0f17',
-                        dark: '#05070c',
+                        surface: '#131d33',
+                        card: '#19253f',
+                        dark: '#0b1120',
                         light: '#f8fafc',
                     }
                 }
@@ -39,19 +46,15 @@
     </script>
 
     <style>
-        body {
-            transition: background-color 0.3s ease, color 0.3s ease;
+        html, body {
+            max-width: 100%;
             overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-            padding-bottom: env(safe-area-inset-bottom);
         }
 
-        .touch-scroll {
-            -webkit-overflow-scrolling: touch;
-            cursor: grab;
-        }
-        .touch-scroll:active {
-            cursor: grabbing;
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
         .hide-scrollbar::-webkit-scrollbar {
@@ -72,181 +75,174 @@
             opacity: 0.85;
         }
 
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
         .backdrop-overlay-dark {
-            background: linear-gradient(
-                to bottom,
-                rgba(5, 7, 12, 0.3) 0%,
-                rgba(5, 7, 12, 0.7) 50%,
-                rgba(5, 7, 12, 0.95) 85%,
-                rgba(5, 7, 12, 1.0) 100%
-            );
+            background:
+                radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+                linear-gradient(to right, rgba(11, 17, 32, 0.90) 0%, rgba(11, 17, 32, 0.48) 55%, rgba(11, 17, 32, 0.12) 100%),
+                linear-gradient(to top, #0b1120 4%, rgba(11, 17, 32, 0.42) 55%, rgba(11, 17, 32, 0.15) 100%);
         }
 
         .backdrop-overlay-light {
-            background: linear-gradient(
-                to bottom,
-                rgba(248, 250, 252, 0.3) 0%,
-                rgba(248, 250, 252, 0.7) 50%,
-                rgba(248, 250, 252, 0.95) 85%,
-                rgba(248, 250, 252, 1.0) 100%
-            );
+            background:
+                radial-gradient(circle at 75% 25%, rgba(14, 165, 233, 0.10) 0%, transparent 55%),
+                linear-gradient(to right, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.60) 55%, rgba(248, 250, 252, 0.15) 100%),
+                linear-gradient(to top, #f8fafc 4%, rgba(248, 250, 252, 0.48) 55%, rgba(248, 250, 252, 0.18) 100%);
         }
 
         @keyframes playPulse {
-            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.6); }
-            70% { box-shadow: 0 0 0 18px rgba(14, 165, 233, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(14, 165, 233, 0); }
             100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
         }
         .play-pulse {
-            animation: playPulse 2s infinite;
+            animation: playPulse 2.2s infinite;
         }
 
         .pt-safe {
-            padding-top: max(0.75rem, env(safe-area-inset-top));
+            padding-top: max(0.5rem, env(safe-area-inset-top));
         }
         .pb-safe {
-            padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
         }
     </style>
 </head>
-<body class="antialiased bg-light dark:bg-dark text-slate-900 dark:text-white min-h-screen flex flex-col justify-between">
+<body class="antialiased bg-light dark:bg-dark text-slate-900 dark:text-white min-h-[100dvh] flex flex-col justify-between">
 
-    <!-- Top Navigation Bar -->
-    <header id="main-nav" class="fixed top-0 left-0 right-0 h-16 sm:h-20 flex items-center justify-between px-4 sm:px-8 z-50 bg-gradient-to-b from-black/85 via-black/40 to-transparent pt-safe transition-all duration-300">
-        <div class="flex items-center gap-6">
-            <a href="/" class="clickable flex items-center gap-1.5 group select-none">
-                <span class="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">
-                    Flix<span class="text-brand-400"></span>
-                </span>
-            </a>
+    <!-- Compact Top Navigation Bar -->
+    <header id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent pt-safe">
+        <div class="max-w-6xl mx-auto h-12 sm:h-14 flex items-center justify-between px-3 sm:px-6 gap-2">
+            <div class="flex items-center gap-5 shrink-0">
+                <a href="/" class="clickable inline-flex items-center gap-1.5 select-none group">
+                    <span class="font-display text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white">
+                        AIR.LIVE<span class="text-brand-500 dark:text-brand-400"></span>
+                    </span>
+                </a>
+                
+                <nav class="hidden md:flex items-center gap-5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                    <a href="#trending-section" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Trending</a>
+                    <a href="#movies-section" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Movies</a>
+                    <a href="#series-section" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Series</a>
+                </nav>
+            </div>
             
-            <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-gray-300">
-                <a href="#trending-section" class="hover:text-brand-400 transition-colors">Trending</a>
-                <a href="#movies-section" class="hover:text-brand-400 transition-colors">Movies</a>
-                <a href="#series-section" class="hover:text-brand-400 transition-colors">Series</a>
-            </nav>
-        </div>
-        
-        <div class="flex items-center gap-2.5">
-            <div class="relative w-36 sm:w-60">
-                <input type="text" id="search-input" placeholder="Search movies or series..." class="w-full bg-black/50 dark:bg-white/10 text-[11px] font-semibold pl-8 pr-7 py-2 rounded-full border border-white/20 text-white focus:outline-none focus:border-brand-400 backdrop-blur-md placeholder-gray-300 transition-all">
-                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[10px] text-gray-300 pointer-events-none"></i>
-                <button id="clear-search-btn" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 hover:text-white">
-                    <i class="fas fa-times-circle"></i>
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-1 max-w-[220px] sm:max-w-[260px] justify-end">
+                <div class="relative w-full">
+                    <input type="text" id="search-input" autocomplete="off" placeholder="Search title or TMDB ID..." class="w-full h-7 sm:h-8 bg-white/85 dark:bg-surface/85 text-[11px] font-medium pl-7 pr-6 rounded-full border border-slate-200 dark:border-white/15 text-slate-900 dark:text-white focus:outline-none focus:border-brand-400 backdrop-blur-md placeholder-slate-400 transition-all">
+                    <i class="fas fa-search absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
+                    <button id="clear-search-btn" onclick="clearSearchInput()" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 hover:text-slate-700 dark:hover:text-white">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </div>
+
+                <button id="theme-toggle" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full shrink-0 bg-white/85 dark:bg-surface/85 border border-slate-200 dark:border-white/15 flex items-center justify-center clickable backdrop-blur-md hover:border-brand-400" aria-label="Toggle Theme" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-sun text-amber-400 text-[11px]"></i>
                 </button>
             </div>
-
-            <button id="theme-toggle" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center clickable" aria-label="Toggle Theme" onclick="toggleTheme()">
-                <i id="theme-icon" class="fas fa-sun text-amber-400 text-xs"></i>
-            </button>
         </div>
     </header>
 
-    <!-- Main Content Area: Hero & Catalog Rows -->
-    <main class="w-full flex-1 pb-16">
+    <!-- Main Content Area: Compact Hero & Grid Catalog -->
+    <main class="w-full flex-1 pb-10">
         
-        <!-- Hero Featured Banner -->
-        <section id="hero-banner" class="relative w-full h-[70vh] sm:h-[80vh] flex items-end pb-12 px-4 sm:px-12 bg-cover bg-center transition-all duration-700">
+        <!-- Compact Hero Featured Banner -->
+        <section id="hero-banner" class="relative w-full min-h-[340px] sm:min-h-[410px] lg:min-h-[450px] flex items-end pt-20 pb-7 sm:pb-9 bg-cover bg-center transition-all duration-700">
             <div class="absolute inset-0 backdrop-overlay-light dark:hidden"></div>
             <div class="absolute inset-0 backdrop-overlay-dark hidden dark:block"></div>
 
-            <div class="relative z-10 max-w-2xl space-y-3">
-                <div class="inline-flex items-center gap-1.5">
-                    <span class="bg-gradient-to-r from-brand-400 to-brand-600 text-slate-950 text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-lg shadow-brand-500/20">
-                        <span class="w-1.5 h-1.5 bg-slate-950 rounded-full animate-ping"></span>
-                        Featured 4K Ultra HD
-                    </span>
-                </div>
-
-                <h1 id="hero-title" class="font-display text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white drop-shadow-md">
-                    Loading...
-                </h1>
-                
-                <div class="flex items-center gap-2">
-                    <div id="hero-rating" class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded shadow flex items-center gap-1">
-                        <i class="fas fa-star text-[9px]"></i> <span>--</span>
+            <div class="relative z-10 max-w-6xl mx-auto w-full px-3 sm:px-6">
+                <div class="max-w-xl space-y-2.5">
+                    <div class="inline-flex items-center gap-1.5">
+                        <span class="bg-gradient-to-r from-brand-400 to-brand-600 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 shadow">
+                            <span class="w-1.5 h-1.5 bg-slate-950 rounded-full animate-ping"></span>
+                            Featured HD
+                        </span>
+                        <span id="hero-type-badge" class="bg-white/85 dark:bg-surface/85 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase backdrop-blur-md">
+                            STREAM
+                        </span>
                     </div>
-                    <div id="hero-year" class="bg-black/40 backdrop-blur-md border border-white/10 text-white/90 text-[10px] font-bold px-2 py-0.5 rounded">----</div>
-                    <div class="bg-black/40 backdrop-blur-md border border-white/10 text-brand-400 text-[10px] font-extrabold px-2 py-0.5 rounded">4K HDR</div>
-                </div>
 
-                <p id="hero-overview" class="text-gray-200 text-xs sm:text-sm leading-relaxed font-medium line-clamp-3 max-w-xl drop-shadow">
-                    Loading description...
-                </p>
-
-                <div class="flex items-center gap-3 pt-2">
-                    <button id="hero-watch-btn" class="bg-gradient-to-r from-brand-400 via-brand-500 to-brand-600 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm py-3.5 px-6 rounded-xl flex items-center gap-2.5 transition-all active:scale-95 shadow-xl shadow-brand-500/25 group play-pulse">
-                        <div class="w-5 h-5 rounded-full bg-slate-950 text-brand-400 flex items-center justify-center pl-0.5 group-hover:scale-110 transition-transform">
-                            <i class="fas fa-play text-[9px]"></i>
+                    <h1 id="hero-title" class="font-display text-2xl sm:text-3xl lg:text-4xl font-black leading-tight tracking-tight text-slate-900 dark:text-white drop-shadow">
+                        Loading...
+                    </h1>
+                    
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <div id="hero-rating" class="h-6 px-2 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold inline-flex items-center gap-1 backdrop-blur-md">
+                            <i class="fas fa-star text-amber-400 text-[9px]"></i> <span>--</span>
                         </div>
-                        <span class="uppercase tracking-wider">Watch Now</span>
-                    </button>
+                        <div id="hero-year" class="h-6 px-2 rounded-md bg-white/85 dark:bg-surface/80 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-100 text-[10px] font-bold inline-flex items-center gap-1 backdrop-blur-md">----</div>
+                        <div class="h-6 px-2 rounded-md bg-white/85 dark:bg-surface/80 border border-slate-200 dark:border-white/15 text-brand-600 dark:text-brand-400 text-[10px] font-extrabold inline-flex items-center backdrop-blur-md">1080P / 4K</div>
+                    </div>
+
+                    <p id="hero-overview" class="text-slate-700 dark:text-slate-200 text-[11px] sm:text-xs leading-relaxed font-medium line-clamp-2 sm:line-clamp-3 max-w-lg">
+                        Loading description...
+                    </p>
+
+                    <div class="flex items-center gap-2 pt-1">
+                        <button id="hero-watch-btn" type="button" class="h-9 px-4 sm:px-5 rounded-lg bg-gradient-to-r from-brand-400 to-brand-600 hover:brightness-110 text-slate-950 font-black text-[11px] flex items-center gap-2 transition-all active:scale-95 shadow-lg shadow-brand-500/25 group play-pulse">
+                            <span class="w-4 h-4 rounded-full bg-slate-950 text-brand-400 flex items-center justify-center pl-0.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-play text-[8px]"></i>
+                            </span>
+                            <span class="uppercase tracking-wider">Watch Now</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Catalog Rows -->
-        <div class="max-w-7xl mx-auto px-3 sm:px-8 space-y-10 mt-8">
+        <!-- Compact Catalog Grids -->
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 space-y-7 mt-4">
             
             <!-- Trending Today -->
             <section id="trending-section">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-display text-base sm:text-xl font-extrabold text-white flex items-center gap-2">
-                        <i class="fas fa-fire text-brand-400"></i> Trending Today
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <i class="fas fa-fire text-brand-500 dark:text-brand-400 text-xs"></i> Trending Today
                     </h2>
                 </div>
-                <!-- 3 columns on iPhone/Mobile, up to 6 on desktop -->
-                <div id="trending-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-4">
-                    <div class="col-span-full py-12 text-center text-gray-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading trending titles...</div>
+                <div id="trending-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
+                    <div class="col-span-full py-8 text-center text-slate-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading trending titles...</div>
                 </div>
             </section>
 
-            <!-- Popular Movies with Next / Pagination -->
+            <!-- Popular Movies with Pagination -->
             <section id="movies-section">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-display text-base sm:text-xl font-extrabold text-white flex items-center gap-2">
-                        <i class="fas fa-film text-brand-400"></i> Popular Movies
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <i class="fas fa-film text-brand-500 dark:text-brand-400 text-xs"></i> Popular Movies
                     </h2>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="changePage('movies', -1)" id="movies-prev-btn" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-brand-400 hover:text-slate-950 text-white flex items-center justify-center text-xs transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                        <button onclick="changePage('movies', -1)" id="movies-prev-btn" aria-label="Previous movies page" class="w-6 h-6 rounded-md bg-white dark:bg-surface border border-slate-200 dark:border-white/10 hover:bg-brand-400 hover:text-slate-950 text-slate-700 dark:text-white flex items-center justify-center text-[10px] transition-all disabled:opacity-30 disabled:cursor-not-allowed">
                             <i class="fas fa-chevron-left"></i>
                         </button>
-                        <span id="movies-page-label" class="text-[10px] font-bold text-gray-300">Page 1</span>
-                        <button onclick="changePage('movies', 1)" id="movies-next-btn" class="w-7 h-7 rounded-lg bg-brand-400 text-slate-950 hover:brightness-110 flex items-center justify-center text-xs font-bold transition-all">
+                        <span id="movies-page-label" class="text-[10px] font-bold text-slate-600 dark:text-slate-300 min-w-[44px] text-center">Page 1</span>
+                        <button onclick="changePage('movies', 1)" id="movies-next-btn" aria-label="Next movies page" class="w-6 h-6 rounded-md bg-brand-400 text-slate-950 hover:brightness-110 flex items-center justify-center text-[10px] font-bold transition-all">
                             <i class="fas fa-chevron-right"></i>
                         </button>
                     </div>
                 </div>
-                <div id="movies-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-4">
-                    <div class="col-span-full py-12 text-center text-gray-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading movies...</div>
+                <div id="movies-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
+                    <div class="col-span-full py-8 text-center text-slate-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading movies...</div>
                 </div>
             </section>
 
-            <!-- Popular TV Series with Next / Pagination -->
+            <!-- Popular TV Series with Pagination -->
             <section id="series-section">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-display text-base sm:text-xl font-extrabold text-white flex items-center gap-2">
-                        <i class="fas fa-tv text-brand-400"></i> Popular TV Series
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <i class="fas fa-tv text-brand-500 dark:text-brand-400 text-xs"></i> Popular TV Series
                     </h2>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="changePage('series', -1)" id="series-prev-btn" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-brand-400 hover:text-slate-950 text-white flex items-center justify-center text-xs transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                        <button onclick="changePage('series', -1)" id="series-prev-btn" aria-label="Previous series page" class="w-6 h-6 rounded-md bg-white dark:bg-surface border border-slate-200 dark:border-white/10 hover:bg-brand-400 hover:text-slate-950 text-slate-700 dark:text-white flex items-center justify-center text-[10px] transition-all disabled:opacity-30 disabled:cursor-not-allowed">
                             <i class="fas fa-chevron-left"></i>
                         </button>
-                        <span id="series-page-label" class="text-[10px] font-bold text-gray-300">Page 1</span>
-                        <button onclick="changePage('series', 1)" id="series-next-btn" class="w-7 h-7 rounded-lg bg-brand-400 text-slate-950 hover:brightness-110 flex items-center justify-center text-xs font-bold transition-all">
+                        <span id="series-page-label" class="text-[10px] font-bold text-slate-600 dark:text-slate-300 min-w-[44px] text-center">Page 1</span>
+                        <button onclick="changePage('series', 1)" id="series-next-btn" aria-label="Next series page" class="w-6 h-6 rounded-md bg-brand-400 text-slate-950 hover:brightness-110 flex items-center justify-center text-[10px] font-bold transition-all">
                             <i class="fas fa-chevron-right"></i>
                         </button>
                     </div>
                 </div>
-                <div id="series-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-4">
-                    <div class="col-span-full py-12 text-center text-gray-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading series...</div>
+                <div id="series-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
+                    <div class="col-span-full py-8 text-center text-slate-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading series...</div>
                 </div>
             </section>
 
@@ -254,56 +250,53 @@
     </main>
 
     <!-- Search Modal -->
-    <div id="search-modal" class="fixed inset-0 z-[80] hidden flex items-start justify-center bg-black/85 backdrop-blur-md pt-20 px-3 pb-6 transition-opacity duration-300 opacity-0 overflow-y-auto">
-        <div class="w-full max-w-4xl bg-surface border border-white/10 rounded-2xl p-4 shadow-2xl space-y-3">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+    <div id="search-modal" onclick="if(event.target === this) closeSearchModal()" class="fixed inset-0 z-[80] hidden items-start justify-center bg-black/80 backdrop-blur-md pt-16 px-3 pb-6 transition-opacity duration-200 opacity-0 overflow-y-auto">
+        <div class="w-full max-w-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/15 rounded-2xl p-3.5 sm:p-4 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2.5">
                 <div class="flex items-center gap-2">
-                    <div class="w-7 h-7 rounded-full bg-brand-400/20 text-brand-400 flex items-center justify-center text-xs">
+                    <div class="w-6 h-6 rounded-full bg-brand-400/20 text-brand-500 dark:text-brand-400 flex items-center justify-center text-[10px]">
                         <i class="fas fa-search"></i>
                     </div>
                     <div>
-                        <h2 class="font-display text-sm sm:text-base font-bold text-white">Search Results</h2>
-                        <p id="search-query-label" class="text-[10px] text-gray-400">Type a title or valid TMDB ID</p>
+                        <h2 class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Search Results</h2>
+                        <p id="search-query-label" class="text-[10px] text-slate-500 dark:text-slate-400">Type a title or valid TMDB ID</p>
                     </div>
                 </div>
-                <button onclick="closeSearchModal()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-400 hover:text-slate-950 text-white flex items-center justify-center transition-all text-xs">
+                <button onclick="closeSearchModal()" aria-label="Close search" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-brand-400 hover:text-slate-950 text-slate-700 dark:text-white flex items-center justify-center transition-all text-[10px]">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <div id="search-results-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 gap-2 min-h-[160px]"></div>
+            <div id="search-results-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 min-h-[140px]"></div>
         </div>
     </div>
 
     <!-- Bottom Navigation Bar (Mobile) -->
-    <nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface/95 backdrop-blur-xl border-t border-white/10 z-50 flex items-center justify-around px-2 pb-safe">
-        <a href="/" class="flex flex-col items-center justify-center text-brand-400 w-1/3 py-1">
-            <i class="fas fa-house text-sm mb-0.5"></i>
+    <nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 left-0 right-0 h-14 bg-white/95 dark:bg-surface/95 backdrop-blur-xl border-t border-slate-200 dark:border-white/10 z-50 flex items-center justify-around px-2 pb-safe">
+        <a href="/" class="flex flex-col items-center justify-center text-brand-500 dark:text-brand-400 w-1/3 py-1">
+            <i class="fas fa-house text-xs mb-0.5"></i>
             <span class="text-[9px] font-bold tracking-wider">Home</span>
         </a>
-        <a href="#trending-section" class="flex flex-col items-center justify-center text-gray-400 hover:text-brand-400 w-1/3 py-1 transition-colors">
-            <i class="fas fa-fire text-sm mb-0.5"></i>
+        <a href="#trending-section" class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-400 w-1/3 py-1 transition-colors">
+            <i class="fas fa-fire text-xs mb-0.5"></i>
             <span class="text-[9px] font-bold tracking-wider">Trending</span>
         </a>
-        <button onclick="openSearchModal()" class="flex flex-col items-center justify-center text-gray-400 hover:text-brand-400 w-1/3 py-1 transition-colors">
-            <i class="fas fa-magnifying-glass text-sm mb-0.5"></i>
+        <button onclick="openSearchModal()" class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-brand-400 w-1/3 py-1 transition-colors">
+            <i class="fas fa-magnifying-glass text-xs mb-0.5"></i>
             <span class="text-[9px] font-bold tracking-wider">Search</span>
         </button>
     </nav>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 dark:border-white/10 bg-white/50 dark:bg-surface/50 backdrop-blur-md py-6 px-3 text-center pb-20 md:pb-6">
-        <div class="max-w-4xl mx-auto flex flex-col items-center gap-2">
-            <a href="/" class="clickable flex items-center gap-1.5 group select-none">
-                <div class="w-6 h-6 rounded-md bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center">
-                    <i class="fas fa-play text-slate-950 text-[10px] font-black ml-0.5"></i>
-                </div>
-                <span class="font-display text-lg font-black text-white tracking-wider leading-none">
-                    Flix<span class="text-brand-400"></span>
+    <!-- Centered Footer -->
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-white/85 dark:bg-surface/85 backdrop-blur-md py-4 px-3 text-center pb-16 md:pb-4">
+        <div class="max-w-4xl mx-auto flex flex-col items-center justify-center gap-1">
+            <a href="/" class="clickable inline-flex items-center gap-1.5 select-none">
+                <span class="font-display text-xs font-black tracking-tight text-slate-900 dark:text-white">
+                    AIR.LIVE<span class="text-brand-500 dark:text-brand-400"></span>
                 </span>
             </a>
-            <p class="text-slate-400 dark:text-gray-500 text-[9px] tracking-widest font-bold uppercase">
-                &copy; 2026 FLIX+ STREAMING PLATFORM. ALL RIGHTS RESERVED.
+            <p class="text-slate-500 dark:text-slate-400 text-[9px] tracking-wider font-bold uppercase">
+                &copy; 2026 airdate.live . ALL RIGHTS RESERVED.
             </p>
         </div>
     </footer>
@@ -312,9 +305,12 @@
         const API = {
             KEY: '22be462e6d3de1dbab03d1ca50847b5a',
             BASE: 'https://api.themoviedb.org/3',
-            IMG: 'https://image.tmdb.org/t/p/w300',
+            IMG: 'https://image.tmdb.org/t/p/w342',
             FULL: 'https://image.tmdb.org/t/p/original'
         };
+
+        const FALLBACK_POSTER = 'https://placehold.co/342x513/19253f/38bdf8?text=AIR';
+        const FALLBACK_BACKDROP = 'https://placehold.co/1280x720/0b1120/38bdf8?text=AIR.LIVE';
 
         let searchDebounce = null;
         let moviesPage = 1;
@@ -326,19 +322,31 @@
 
             if (isDark) {
                 htmlTag.classList.add('dark');
-                if (themeIcon) themeIcon.className = 'fas fa-sun text-amber-400 text-xs';
+                if (themeIcon) themeIcon.className = 'fas fa-sun text-amber-400 text-[11px]';
             } else {
                 htmlTag.classList.remove('dark');
-                if (themeIcon) themeIcon.className = 'fas fa-moon text-indigo-300 text-xs';
+                if (themeIcon) themeIcon.className = 'fas fa-moon text-slate-700 text-[11px]';
             }
         }
 
         function toggleTheme() {
             const isDark = document.documentElement.classList.contains('dark');
             const newTheme = !isDark;
-            localStorage.setItem('flix_theme', newTheme ? 'dark' : 'light');
+            localStorage.setItem('airlive_theme', newTheme ? 'dark' : 'light');
             updateThemeUI(newTheme);
         }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (!nav) return;
+            if (window.scrollY > 16) {
+                nav.classList.add('bg-slate-50/90', 'dark:bg-dark/90', 'backdrop-blur-xl', 'border-slate-200/80', 'dark:border-white/10');
+                nav.classList.remove('border-transparent');
+            } else {
+                nav.classList.remove('bg-slate-50/90', 'dark:bg-dark/90', 'backdrop-blur-xl', 'border-slate-200/80', 'dark:border-white/10');
+                nav.classList.add('border-transparent');
+            }
+        });
 
         function initSearchInput() {
             const input = document.getElementById('search-input');
@@ -357,7 +365,7 @@
                 }
 
                 clearTimeout(searchDebounce);
-                searchDebounce = setTimeout(() => performSearch(query), 400);
+                searchDebounce = setTimeout(() => performSearch(query), 350);
             });
         }
 
@@ -374,7 +382,7 @@
             const label = document.getElementById('search-query-label');
 
             label.innerText = `Searching for "${query}"...`;
-            grid.innerHTML = '<div class="col-span-full py-8 text-center text-gray-400 font-bold text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Querying TMDB Database...</div>';
+            grid.innerHTML = '<div class="col-span-full py-6 text-center text-slate-400 font-bold text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Querying TMDB Database...</div>';
 
             openSearchModal();
 
@@ -404,25 +412,8 @@
                     }
 
                     if (foundItem) {
-                        const title = foundItem.title || foundItem.name || 'Untitled';
-                        const year = (foundItem.release_date || foundItem.first_air_date || '----').split('-')[0];
-                        const poster = foundItem.poster_path ? `${API.IMG}${foundItem.poster_path}` : 'https://placehold.co/200x300/1e293b/ffffff?text=No+Poster';
-                        const rating = foundItem.vote_average ? foundItem.vote_average.toFixed(1) : 'N/A';
-
                         label.innerText = `Found direct TMDB ID match`;
-                        grid.innerHTML = `
-                            <div onclick="navigateToDetail('${mediaType}', '${foundItem.id}')" class="bg-black/40 border border-brand-400 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-all group">
-                                <div class="relative aspect-[2/3] bg-slate-900">
-                                    <img src="${poster}" class="w-full h-full object-cover" loading="lazy">
-                                    <div class="absolute top-1 left-1 bg-brand-400 text-slate-950 text-[7px] font-black px-1 rounded uppercase">${mediaType}</div>
-                                    <div class="absolute bottom-1 right-1 bg-black/80 text-amber-400 text-[8px] font-bold px-1 rounded"><i class="fas fa-star text-[6px]"></i> ${rating}</div>
-                                </div>
-                                <div class="p-1.5">
-                                    <h3 class="text-[11px] font-bold text-white truncate group-hover:text-brand-400">${title}</h3>
-                                    <p class="text-[8px] text-gray-400 mt-0.5">${year}</p>
-                                </div>
-                            </div>
-                        `;
+                        grid.innerHTML = renderCard(foundItem, mediaType, true);
                         return;
                     }
                 }
@@ -432,39 +423,21 @@
                 const results = (data.results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv');
 
                 if (results.length === 0) {
-                    grid.innerHTML = '<div class="col-span-full py-8 text-center text-gray-400 font-semibold text-xs">No movies or series found for this title or ID.</div>';
+                    grid.innerHTML = '<div class="col-span-full py-6 text-center text-slate-400 font-semibold text-xs">No movies or series found for this title or ID.</div>';
                     return;
                 }
 
                 label.innerText = `Showing results for "${query}"`;
-                grid.innerHTML = results.map(item => {
-                    const title = item.title || item.name || 'Untitled';
-                    const year = (item.release_date || item.first_air_date || '----').split('-')[0];
-                    const poster = item.poster_path ? `${API.IMG}${item.poster_path}` : 'https://placehold.co/200x300/1e293b/ffffff?text=No+Poster';
-                    const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
-
-                    return `
-                        <div onclick="navigateToDetail('${item.media_type}', '${item.id}')" class="bg-black/40 border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-all group">
-                            <div class="relative aspect-[2/3] bg-slate-900">
-                                <img src="${poster}" class="w-full h-full object-cover" loading="lazy">
-                                <div class="absolute top-1 left-1 bg-brand-400 text-slate-950 text-[7px] font-black px-1 rounded uppercase">${item.media_type}</div>
-                                <div class="absolute bottom-1 right-1 bg-black/80 text-amber-400 text-[8px] font-bold px-1 rounded"><i class="fas fa-star text-[6px]"></i> ${rating}</div>
-                            </div>
-                            <div class="p-1.5">
-                                <h3 class="text-[11px] font-bold text-white truncate group-hover:text-brand-400">${title}</h3>
-                                <p class="text-[8px] text-gray-400 mt-0.5">${year}</p>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                grid.innerHTML = results.map(item => renderCard(item, item.media_type, false)).join('');
             } catch (err) {
-                grid.innerHTML = '<div class="col-span-full py-8 text-center text-red-400 font-semibold text-xs">Failed to query TMDB database. Please check connection.</div>';
+                grid.innerHTML = '<div class="col-span-full py-6 text-center text-red-400 font-semibold text-xs">Failed to query TMDB database. Please check connection.</div>';
             }
         }
 
         function openSearchModal() {
             const modal = document.getElementById('search-modal');
             modal.classList.remove('hidden');
+            modal.classList.add('flex');
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
                 modal.classList.add('opacity-100');
@@ -475,29 +448,33 @@
             const modal = document.getElementById('search-modal');
             modal.classList.remove('opacity-100');
             modal.classList.add('opacity-0');
-            setTimeout(() => modal.classList.add('hidden'), 300);
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
         }
 
         function navigateToDetail(type, id) {
-            // Clean URL without .html extension as configured in Vercel
             window.location.href = `/${type}/${id}/1/1`;
         }
 
         async function loadCatalog() {
             try {
-                // Fetch Trending
                 const trendingRes = await fetch(`${API.BASE}/trending/all/day?api_key=${API.KEY}`);
                 const trendingData = await trendingRes.json();
                 const trendingItems = (trendingData.results || []).filter(i => i.media_type === 'movie' || i.media_type === 'tv');
 
                 if (trendingItems.length > 0) {
                     const hero = trendingItems[0];
-                    document.getElementById('hero-banner').style.backgroundImage = `url('${API.FULL}${hero.backdrop_path || hero.poster_path}')`;
+                    const heroType = hero.media_type || 'tv';
+                    const heroBg = hero.backdrop_path ? `${API.FULL}${hero.backdrop_path}` : (hero.poster_path ? `${API.FULL}${hero.poster_path}` : FALLBACK_BACKDROP);
+                    document.getElementById('hero-banner').style.backgroundImage = `url('${heroBg}')`;
+                    document.getElementById('hero-type-badge').innerText = `${heroType.toUpperCase()} • HD`;
                     document.getElementById('hero-title').innerText = hero.title || hero.name;
                     document.getElementById('hero-rating').innerHTML = `<i class="fas fa-star text-amber-400 text-[9px]"></i> <span>${hero.vote_average ? hero.vote_average.toFixed(1) : '8.5'}</span>`;
                     document.getElementById('hero-year').innerText = (hero.release_date || hero.first_air_date || '2026').split('-')[0];
-                    document.getElementById('hero-overview').innerText = hero.overview || 'Experience high-definition unlimited streaming on FLIX+.';
-                    document.getElementById('hero-watch-btn').onclick = () => navigateToDetail(hero.media_type || 'tv', hero.id);
+                    document.getElementById('hero-overview').innerText = hero.overview || 'Experience high-definition unlimited streaming on AIR.LIVE.';
+                    document.getElementById('hero-watch-btn').onclick = () => navigateToDetail(heroType, hero.id);
 
                     document.getElementById('trending-grid').innerHTML = trendingItems.slice(0, 6).map(item => renderCard(item, item.media_type || 'tv')).join('');
                 }
@@ -518,16 +495,16 @@
             
             pageLabel.innerText = `Page ${moviesPage}`;
             prevBtn.disabled = moviesPage <= 1;
-            grid.innerHTML = '<div class="col-span-full py-12 text-center text-gray-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading movies...</div>';
+            grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading movies...</div>';
 
             try {
                 const res = await fetch(`${API.BASE}/movie/popular?api_key=${API.KEY}&page=${moviesPage}`);
                 const data = await res.json();
                 if (data.results) {
-                    grid.innerHTML = data.results.map(item => renderCard(item, 'movie')).join('');
+                    grid.innerHTML = data.results.slice(0, 12).map(item => renderCard(item, 'movie')).join('');
                 }
             } catch(e) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center text-red-400 text-xs">Failed to load movies.</div>';
+                grid.innerHTML = '<div class="col-span-full py-8 text-center text-red-400 text-xs">Failed to load movies.</div>';
             }
         }
 
@@ -539,76 +516,73 @@
 
             pageLabel.innerText = `Page ${seriesPage}`;
             prevBtn.disabled = seriesPage <= 1;
-            grid.innerHTML = '<div class="col-span-full py-12 text-center text-gray-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading series...</div>';
+            grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-400 text-xs"><i class="fas fa-spinner fa-spin text-brand-400 mr-1"></i> Loading series...</div>';
 
             try {
                 const res = await fetch(`${API.BASE}/tv/popular?api_key=${API.KEY}&page=${seriesPage}`);
                 const data = await res.json();
                 if (data.results) {
-                    grid.innerHTML = data.results.map(item => renderCard(item, 'tv')).join('');
+                    grid.innerHTML = data.results.slice(0, 12).map(item => renderCard(item, 'tv')).join('');
                 }
             } catch(e) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center text-red-400 text-xs">Failed to load series.</div>';
+                grid.innerHTML = '<div class="col-span-full py-8 text-center text-red-400 text-xs">Failed to load series.</div>';
             }
         }
 
         function changePage(type, direction) {
             if (type === 'movies') {
                 const newPage = moviesPage + direction;
-                if (newPage >= 1) loadMoviesPage(newPage);
+                if (newPage >= 1) {
+                    loadMoviesPage(newPage);
+                    document.getElementById('movies-section')?.scrollIntoView({ behavior: 'smooth' });
+                }
             } else if (type === 'series') {
                 const newPage = seriesPage + direction;
-                if (newPage >= 1) loadSeriesPage(newPage);
+                if (newPage >= 1) {
+                    loadSeriesPage(newPage);
+                    document.getElementById('series-section')?.scrollIntoView({ behavior: 'smooth' });
+                }
             }
-            window.scrollTo({ top: 400, behavior: 'smooth' });
         }
 
-        function renderCard(item, type) {
+        function renderCard(item, type, highlight = false) {
             const title = item.title || item.name || 'Untitled';
             const year = (item.release_date || item.first_air_date || '----').split('-')[0];
-            const poster = item.poster_path ? `${API.IMG}${item.poster_path}` : 'https://placehold.co/200x300/1e293b/ffffff?text=No+Poster';
+            const poster = item.poster_path ? `${API.IMG}${item.poster_path}` : FALLBACK_POSTER;
             const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
 
             return `
-                <div onclick="navigateToDetail('${type}', '${item.id}')" class="bg-surface border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-all group shadow-lg">
-                    <div class="relative aspect-[2/3] bg-slate-900 overflow-hidden">
-                        <img src="${poster}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2">
-                            <span class="w-full bg-brand-400 text-slate-950 font-black text-[9px] py-1 rounded-lg text-center uppercase tracking-wider">
-                                Watch 4K
+                <div onclick="navigateToDetail('${type}', '${item.id}')" class="bg-white dark:bg-card border ${highlight ? 'border-brand-400' : 'border-slate-200 dark:border-white/10'} hover:border-brand-400/70 rounded-xl overflow-hidden cursor-pointer transition-all duration-200 group shadow-sm">
+                    <div class="relative w-full aspect-[2/3] bg-dark overflow-hidden shrink-0">
+                        <img src="${poster}" onerror="this.src='${FALLBACK_POSTER}'" alt="${title}" class="w-full h-full object-cover object-center block group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-1.5">
+                            <span class="w-full bg-brand-400 text-slate-950 font-black text-[8px] py-1 rounded text-center uppercase tracking-wider">
+                                Watch HD
                             </span>
                         </div>
-                        <div class="absolute top-1 left-1 bg-brand-400 text-slate-950 text-[7px] font-black px-1 py-0.5 rounded uppercase">${type}</div>
-                        <div class="absolute bottom-1 right-1 bg-black/80 backdrop-blur-md text-amber-400 text-[8px] font-bold px-1 py-0.5 rounded flex items-center gap-0.5">
-                            <i class="fas fa-star text-[6px]"></i> ${rating}
+                        <div class="absolute top-1.5 left-1.5 bg-brand-400 text-slate-950 text-[7px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">${type}</div>
+                        <div class="absolute bottom-1.5 right-1.5 bg-black/80 backdrop-blur-sm text-amber-300 text-[8px] font-bold px-1.5 py-0.5 rounded inline-flex items-center gap-0.5">
+                            <i class="fas fa-star text-[6px] text-amber-400"></i> ${rating}
                         </div>
                     </div>
                     <div class="p-2">
-                        <h3 class="text-[11px] font-bold text-white truncate group-hover:text-brand-400">${title}</h3>
-                        <p class="text-[8px] text-gray-400 mt-0.5">${year}</p>
+                        <h3 class="text-[11px] font-bold text-slate-900 dark:text-white truncate group-hover:text-brand-400 transition-colors">${title}</h3>
+                        <p class="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5 font-medium">${year}</p>
                     </div>
                 </div>
             `;
         }
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSearchModal();
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('flix_theme');
+            const savedTheme = localStorage.getItem('airlive_theme') || localStorage.getItem('flix_theme');
             updateThemeUI(savedTheme !== null ? savedTheme === 'dark' : true);
             initSearchInput();
             loadCatalog();
         });
     </script>
 </body>
- <!-- Histats.com  START  (aync)-->
-<script type="text/javascript">var _Hasync= _Hasync|| [];
-_Hasync.push(['Histats.start', '1,4960036,4,0,0,0,00010000']);
-_Hasync.push(['Histats.fasi', '1']);
-_Hasync.push(['Histats.track_hits', '']);
-(function() {
-var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
-hs.src = ('//s10.histats.com/js15_as.js');
-(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
-})();</script>
-<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4960036&101" alt="" border="0"></a></noscript>
-<!-- Histats.com  END  -->
 </html>
