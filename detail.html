@@ -663,7 +663,7 @@
                 const resolvedShowRuntime = data.runtime || (data.episode_run_time && data.episode_run_time.length > 0 ? data.episode_run_time[0] : 45);
                 defaultShowRuntimeMins = Number(resolvedShowRuntime) > 0 ? Number(resolvedShowRuntime) : 45;
 
-                document.title = `${title}-live`;
+                document.title = `${title} - live`;
                 document.getElementById('backdrop-container').style.backgroundImage = `url('${mainBackdropUrl}')`;
                 document.getElementById('v-poster').src = mainPosterUrl;
                 document.getElementById('v-poster').alt = title;
