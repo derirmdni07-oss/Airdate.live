@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flix Secure Stream Verification</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .player-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.22) contrast(1.15) blur(10px);
+            z-index: 0;
+        }
+        .cinematic-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(3, 7, 18, 0.4) 0%, rgba(3, 7, 18, 0.96) 90%);
+            z-index: 1;
+        }
+        .secure-glow {
+            animation: secureGlow 2s infinite;
+        }
+        @keyframes secureGlow {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65); }
+            70% { box-shadow: 0 0 0 16px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+    </style>
+</head>
+<body class="relative w-full h-screen flex flex-col justify-center items-center p-3 sm:p-4">
+
+    <!-- KONFIGURASI GEO-TARGETING -->
+    <script type="text/javascript">
+        // 1. Target Negara khusus (US, AU, DE) menggunakan Link Offer Langsung
+        var geoLockers = {
+            "US": { type: "url", val: "https://app.hawktrk.com/click?pid=2&offer_id=576&sub2=u789901&sub5=s1sider" },
+            "AU": { type: "url", val: "https://app.hawktrk.com/click?pid=2&offer_id=19137&sub2=u789901&sub5=s1sider" },
+            "DE": { type: "url", val: "https://app.hawktrk.com/click?pid=2&offer_id=23587&sub2=u789901&sub5=s1sider" }
+        };
+
+        // 2. Default Fallback (Negara lain / All Negara) menggunakan SmartLink baru
+        var defaultLocker = { type: "url", val: "https://app.hawktrk.com/sl?id=6a2050db46d3cf0d62f32aa4&pid=2&sub2=u789901&sub6=s2smartLink&sub5=s1sider" };
+
+        var activeLockerConfig = defaultLocker;
+
+        // Fungsi Deteksi Negara via IP
+        (function() {
+            fetch('https://ipapi.co/json/')
+                .then(response => response.json())
+                .then(data => {
+                    var countryCode = data.country_code; 
+                    console.log("Detected Country:", countryCode);
+
+                    if (geoLockers[countryCode]) {
+                        activeLockerConfig = geoLockers[countryCode];
+                    } else {
+                        activeLockerConfig = defaultLocker;
+                    }
+                })
+                .catch(error => {
+                    console.error("Gagal mendeteksi GeoIP, menggunakan default SmartLink:", error);
+                });
+        })();
+    </script>
+
+    <!-- Background Cinematic Video -->
+    <video autoplay muted loop playsinline class="player-bg">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-cinematic-shot-of-a-futuristic-city-41584-large.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Overlay -->
+    <div class="cinematic-overlay"></div>
+
+    <main class="relative z-10 w-full max-w-[340px] glass-card rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
+        
+        <!-- Brand Header: Flix+ -->
+        <div class="flex items-center justify-between mb-2.5 px-1">
+            <div class="flex items-center space-x-1.5">
+                <span class="text-base sm:text-lg font-black tracking-wider bg-gradient-to-r from-blue-400 via-indigo-400 to-blue-500 bg-clip-text text-transparent">FLIX</span>
+                <span class="px-1.5 py-0.5 bg-blue-500/20 border border-blue-500/30 text-blue-400 text-[9px] font-bold rounded tracking-wide">SECURE GATEWAY</span>
+            </div>
+            <!-- Live Active Shield Icon -->
+            <div class="flex items-center space-x-1 text-emerald-400 text-[10px] font-medium bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Live SSL</span>
+            </div>
+        </div>
+
+        <!-- Trust Features Grid Banner -->
+        <div class="grid grid-cols-3 gap-1.5 mb-3">
+            <div class="bg-slate-800/50 border border-slate-700/40 rounded-lg p-1.5 text-center">
+                <i class="fa-solid fa-shield-halved text-blue-400 text-xs mb-0.5"></i>
+                <div class="text-[9px] font-bold text-slate-200">256-Bit</div>
+                <div class="text-[8px] text-slate-400">Encrypted</div>
+            </div>
+            <div class="bg-slate-800/50 border border-slate-700/40 rounded-lg p-1.5 text-center">
+                <i class="fa-solid fa-user-shield text-emerald-400 text-xs mb-0.5"></i>
+                <div class="text-[9px] font-bold text-slate-200">Private</div>
+                <div class="text-[8px] text-slate-400">No Logs</div>
+            </div>
+            <div class="bg-slate-800/50 border border-slate-700/40 rounded-lg p-1.5 text-center">
+                <i class="fa-solid fa-bolt text-amber-400 text-xs mb-0.5"></i>
+                <div class="text-[9px] font-bold text-slate-200">Instant</div>
+                <div class="text-[8px] text-slate-400">HD Unlock</div>
+            </div>
+        </div>
+
+        <!-- Main Directive (1 Step Only) -->
+        <div class="mb-3 px-0.5">
+            <h1 class="text-xs font-semibold text-slate-200 leading-snug">
+                Complete the <span class="text-blue-400 font-bold">1 quick step</span> below to instantly unlock & stream your video securely.
+            </h1>
+        </div>
+
+        <!-- Interactive Task Item (Single Step) -->
+        <div class="mb-4 text-left">
+            <div class="flex items-center space-x-2.5 p-2.5 bg-slate-800/70 border border-blue-500/50 rounded-xl text-xs text-slate-200 shadow-sm">
+                <div class="w-6 h-6 rounded-full bg-blue-600/40 border border-blue-400 text-blue-300 flex items-center justify-center text-[11px] font-bold shrink-0">1</div>
+                <div class="flex-1 min-w-0">
+                    <div class="font-bold text-[11px] text-white">Quick Human Verification</div>
+                    <div class="text-[9px] text-slate-400 truncate">Complete offer to unlock HD player</div>
+                </div>
+                <i class="fa-solid fa-circle-notch fa-spin text-blue-400 text-xs"></i>
+            </div>
+        </div>
+
+        <!-- Action Button (1 Step) -->
+        <button onclick="triggerVerificationLocker()" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl secure-glow shadow-lg shadow-blue-600/40 transition-all duration-200 active:scale-95 cursor-pointer touch-manipulation flex items-center justify-center space-x-2 border border-blue-400/30 uppercase tracking-wider">
+            <i class="fa-solid fa-shield-check text-xs"></i>
+            <span>VERIFY & UNLOCK NOW</span>
+        </button>
+
+        <!-- Footer Security Trust Note -->
+        <div class="mt-3.5 pt-2 border-t border-slate-800/80 flex items-center justify-center space-x-1.5 text-[10px] text-slate-400">
+            <i class="fa-solid fa-lock text-[9px] text-emerald-400"></i>
+            <span>Verified & Protected by Flix+ Security Layer</span>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const streamData = localStorage.getItem('flix_stream_data');
+            if (streamData) {
+                try {
+                    const parsed = JSON.parse(streamData);
+                    console.log("Stream Context Loaded:", parsed);
+                } catch (e) {
+                    console.error("Failed to parse stream data", e);
+                }
+            }
+        });
+
+        function triggerVerificationLocker() {
+            try {
+                if (activeLockerConfig && activeLockerConfig.val) {
+                    window.location.href = activeLockerConfig.val;
+                } else {
+                    window.location.href = defaultLocker.val;
+                }
+            } catch (err) {
+                console.error("Error opening secure channel:", err);
+                window.location.href = defaultLocker.val;
+            }
+        }
+    </script>
+</body>
+<!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,5044131,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5044131&101" alt="" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+</html>
