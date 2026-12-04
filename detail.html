@@ -7,7 +7,7 @@
     <meta name="description" content="Watch and stream high-definition movies and TV series on AIR.LIVE.">
 
     <!-- Browser Tab Icon: AIR -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='airGrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230f172a'/><rect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%2338bdf8' stroke-opacity='0.4' stroke-width='3'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Outfit, Plus Jakarta Sans, Arial, sans-serif' font-weight='900' font-size='36' letter-spacing='-1' fill='url(%23airGrad)'>AIR</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='airGrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2338bdf8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23000000'/><rect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%2338bdf8' stroke-opacity='0.4' stroke-width='3'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Outfit, Plus Jakarta Sans, Arial, sans-serif' font-weight='900' font-size='36' letter-spacing='-1' fill='url(%23airGrad)'>AIR</text></svg>">
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,9 +34,9 @@
                             600: '#0284c7',
                             DEFAULT: '#0ea5e9',
                         },
-                        slatebase: '#0f172a',
-                        slatepanel: '#172238',
-                        slatecard: '#1e293b',
+                        darkbase: '#000000',
+                        darkpanel: '#0a0a0a',
+                        darkcard: '#121212',
                     }
                 }
             }
@@ -47,6 +47,11 @@
         :root {
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
         }
 
         body {
@@ -73,19 +78,25 @@
             scroll-behavior: auto;
         }
 
-        /* Balanced, Well-Lit Cinematic Backdrop */
+        /* Gambar latar Full HD tajam dan jernih */
+        .hd-backdrop {
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: high-quality;
+            filter: contrast(1.04) saturate(1.06);
+        }
+
+        /* Efek overlay hitam 20% + menyatu halus ke hitam murni di bagian bawah */
         .cinematic-dark {
             background:
-                radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
-                linear-gradient(to right, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.42) 50%, rgba(15, 23, 42, 0.08) 100%),
-                linear-gradient(to top, #0f172a 3%, rgba(15, 23, 42, 0.34) 45%, rgba(15, 23, 42, 0.12) 100%);
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.82) 85%, #000000 100%);
         }
 
         .cinematic-light {
             background:
-                radial-gradient(circle at 75% 22%, rgba(14, 165, 233, 0.12) 0%, transparent 55%),
-                linear-gradient(to right, rgba(248, 250, 252, 0.88) 0%, rgba(248, 250, 252, 0.48) 50%, rgba(248, 250, 252, 0.10) 100%),
-                linear-gradient(to top, #f8fafc 3%, rgba(248, 250, 252, 0.40) 45%, rgba(248, 250, 252, 0.12) 100%);
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.35) 55%, rgba(244, 244, 245, 0.88) 85%, #f4f4f5 100%);
         }
 
         .video-card-active {
@@ -99,7 +110,7 @@
         }
 
         .text-shadow-hero {
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
         }
 
         @keyframes smoothReveal {
@@ -118,58 +129,59 @@
         }
     </style>
 </head>
-<body class="antialiased bg-slate-50 dark:bg-slatebase text-slate-900 dark:text-slate-100 min-h-[100dvh] flex flex-col justify-between transition-colors duration-300">
+<body class="antialiased bg-zinc-100 dark:bg-darkbase text-zinc-900 dark:text-zinc-100 min-h-[100dvh] flex flex-col justify-start transition-colors duration-300">
 
     <!-- TOP NAVIGATION BAR -->
-    <header id="navbar" style="padding-top: var(--safe-top);" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <header id="navbar" style="padding-top: var(--safe-top);" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent bg-gradient-to-b from-white/75 to-transparent dark:from-black/70 dark:to-transparent">
         <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
 
             <!-- Brand Text Only -->
             <a href="/" class="inline-flex items-baseline font-display font-black text-lg sm:text-xl tracking-tight select-none shrink-0 drop-shadow transition-transform duration-200 hover:scale-[1.02]">
-                <span class="text-slate-900 dark:text-white">AIR</span><span class="text-brand-500 dark:text-brand-400">.LIVE</span>
+                <span class="text-zinc-900 dark:text-white">AIR</span><span class="text-brand-500 dark:text-brand-400">.LIVE</span>
             </a>
 
             <!-- Search & Theme Controls -->
             <div class="flex items-center gap-2 flex-1 max-w-xs justify-end">
                 <div class="relative w-full max-w-[185px] sm:max-w-[235px]">
-                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none"></i>
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-zinc-400 pointer-events-none"></i>
                     <input
                         type="text"
                         id="search-input"
                         autocomplete="off"
                         placeholder="Search title"
-                        class="w-full h-8 sm:h-9 pl-8 pr-7 rounded-full text-[11px] sm:text-xs font-medium bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/20 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400/25 backdrop-blur-md transition-all"
+                        class="w-full h-8 sm:h-9 pl-8 pr-7 rounded-full text-[11px] sm:text-xs font-medium bg-white/85 dark:bg-darkpanel/75 border border-zinc-300 dark:border-white/25 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400/25 backdrop-blur-md transition-all"
                     >
-                    <button id="clear-search-btn" onclick="clearSearchInput()" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5">
+                    <button id="clear-search-btn" onclick="clearSearchInput()" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-white p-0.5">
                         <i class="fas fa-times-circle text-[11px]"></i>
                     </button>
                 </div>
 
-                <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/20 flex items-center justify-center hover:border-brand-400 transition-all backdrop-blur-md active:scale-95">
+                <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 bg-white/85 dark:bg-darkpanel/75 border border-zinc-300 dark:border-white/25 flex items-center justify-center hover:border-brand-400 transition-all backdrop-blur-md active:scale-95">
                     <i id="theme-icon" class="fas fa-sun text-amber-400 text-xs"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <div class="relative flex-1 flex flex-col">
-        <!-- Brighter Full-Bleed Backdrop Layer -->
-        <div id="backdrop-container" class="absolute inset-x-0 top-0 h-[76vh] sm:h-[84vh] bg-cover bg-center bg-no-repeat transition-all duration-700 ease-out pointer-events-none brightness-110 contrast-[1.03] opacity-0">
+    <!-- MAIN CONTENT (Dimulai langsung dari atas di semua device) -->
+    <div class="relative flex-1 flex flex-col justify-start items-start w-full">
+        <!-- Full HD Sharp Backdrop Layer + 20% Black Effect -->
+        <div id="backdrop-container" class="absolute inset-x-0 top-0 h-[76vh] sm:h-[85vh] hd-backdrop transition-opacity duration-700 ease-out pointer-events-none opacity-0">
+            <div class="absolute inset-0 bg-black/20 hidden dark:block"></div>
             <div class="absolute inset-0 cinematic-light dark:hidden"></div>
             <div class="absolute inset-0 cinematic-dark hidden dark:block"></div>
         </div>
 
-        <main id="main-content" class="relative z-10 max-w-6xl mx-auto w-full px-3.5 sm:px-6 pt-20 sm:pt-24 pb-10 sm:pb-14 opacity-0 transition-opacity duration-500 ease-out">
+        <main id="main-content" class="relative z-10 max-w-6xl mx-auto w-full px-3.5 sm:px-6 pt-16 sm:pt-20 pb-10 sm:pb-14 opacity-0 transition-opacity duration-500 ease-out">
 
-            <!-- Hero Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-end">
+            <!-- Hero Grid (Rata atas dengan items-start) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-start">
 
                 <!-- Poster Column (Tablet & Desktop) -->
                 <div class="hidden md:block md:col-span-3">
-                    <div class="relative aspect-[2/3] w-full max-w-[235px] rounded-2xl overflow-hidden bg-slatecard border border-slate-200 dark:border-white/20 shadow-xl transition-transform duration-500 hover:scale-[1.02]">
-                        <img id="v-poster" src="https://placehold.co/400x600/1e293b/38bdf8?text=AIR" alt="Poster" class="w-full h-full object-cover transition-opacity duration-500">
-                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slatebase/85 backdrop-blur-md border border-brand-400/35 text-[9px] font-extrabold tracking-wider uppercase text-brand-400">
+                    <div class="relative aspect-[2/3] w-full max-w-[235px] rounded-2xl overflow-hidden bg-darkcard border border-zinc-200 dark:border-white/20 shadow-xl transition-transform duration-500 hover:scale-[1.02]">
+                        <img id="v-poster" src="https://placehold.co/400x600/0a0a0a/38bdf8?text=AIR" alt="Poster" class="w-full h-full object-cover transition-opacity duration-500">
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md border border-brand-400/35 text-[9px] font-extrabold tracking-wider uppercase text-brand-400">
                             ULTRA HD
                         </span>
                     </div>
@@ -180,7 +192,7 @@
 
                     <!-- Status Pill (Red Dot + STREAMING) & Active Episode Tag -->
                     <div id="status-viewer" class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-red-500/15 dark:bg-red-900/60 border border-red-500/40 text-red-600 dark:text-red-300 backdrop-blur-md shadow-sm">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-red-500/15 dark:bg-red-950/75 border border-red-500/40 text-red-600 dark:text-red-300 backdrop-blur-md shadow-sm">
                             <span class="relative flex h-2 w-2">
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-80"></span>
                                 <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
@@ -188,29 +200,29 @@
                             STREAMING
                         </span>
 
-                        <span id="current-ep-label" class="px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-white/85 dark:bg-slatepanel/80 border border-slate-300/70 dark:border-white/15 text-slate-800 dark:text-white backdrop-blur-md transition-all duration-300">
+                        <span id="current-ep-label" class="px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-white/85 dark:bg-black/65 border border-zinc-300/70 dark:border-white/20 text-zinc-900 dark:text-white backdrop-blur-md transition-all duration-300">
                             S1 • E1
                         </span>
 
-                        <span id="ep-subtitle-pill" class="hidden px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-brand-500/15 dark:bg-brand-500/20 border border-brand-400/30 text-brand-700 dark:text-brand-300 backdrop-blur-md truncate max-w-[230px] sm:max-w-sm transition-all duration-300"></span>
+                        <span id="ep-subtitle-pill" class="hidden px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-brand-500/15 dark:bg-black/65 border border-brand-400/40 text-brand-700 dark:text-brand-300 backdrop-blur-md truncate max-w-[230px] sm:max-w-sm transition-all duration-300"></span>
                     </div>
 
                     <!-- Title -->
-                    <h1 id="v-title" class="font-display text-2xl sm:text-4xl lg:text-[44px] font-black tracking-tight text-slate-900 dark:text-white dark:text-shadow-hero leading-[1.12] mb-3 transition-all duration-300">
+                    <h1 id="v-title" class="font-display text-2xl sm:text-4xl lg:text-[44px] font-black tracking-tight text-zinc-900 dark:text-white dark:text-shadow-hero leading-[1.12] mb-3 transition-all duration-300">
                         Loading...
                     </h1>
 
                     <!-- Meta Badges -->
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-4">
-                        <div id="v-rating" class="h-7 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-700 dark:text-amber-300 text-[11px] font-extrabold flex items-center gap-1 backdrop-blur-md">
+                        <div id="v-rating" class="h-7 px-2.5 rounded-lg bg-amber-500/20 dark:bg-black/65 border border-amber-400/40 text-amber-700 dark:text-amber-300 text-[11px] font-extrabold flex items-center gap-1 backdrop-blur-md">
                             <i class="fas fa-star text-amber-400 text-[10px]"></i>
                             <span>8.0</span>
                         </div>
-                        <div id="v-year" class="h-7 px-2.5 rounded-lg bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-100 text-[11px] font-bold flex items-center gap-1 backdrop-blur-md">
+                        <div id="v-year" class="h-7 px-2.5 rounded-lg bg-white/85 dark:bg-black/65 border border-zinc-200 dark:border-white/20 text-zinc-800 dark:text-zinc-100 text-[11px] font-bold flex items-center gap-1 backdrop-blur-md">
                             <i class="far fa-calendar text-brand-500 dark:text-brand-400 text-[10px]"></i>
                             <span>2026</span>
                         </div>
-                        <div id="v-runtime" class="h-7 px-2.5 rounded-lg bg-white/85 dark:bg-slatepanel/80 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-100 text-[11px] font-bold flex items-center gap-1 backdrop-blur-md">
+                        <div id="v-runtime" class="h-7 px-2.5 rounded-lg bg-white/85 dark:bg-black/65 border border-zinc-200 dark:border-white/20 text-zinc-800 dark:text-zinc-100 text-[11px] font-bold flex items-center gap-1 backdrop-blur-md">
                             <i class="far fa-clock text-brand-500 dark:text-brand-400 text-[10px]"></i>
                             <span>60m</span>
                         </div>
@@ -219,24 +231,24 @@
                     <!-- Editorial Episode Overview -->
                     <div class="w-full max-w-2xl mb-6 pl-3.5 border-l-2 border-brand-400 transition-all duration-300">
                         <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span id="overview-scope-label" class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                            <span id="overview-scope-label" class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400 dark:text-shadow-hero">
                                 Episode Synopsis
                             </span>
-                            <span id="ep-air-date" class="text-[10px] font-semibold text-slate-600 dark:text-slate-300"></span>
+                            <span id="ep-air-date" class="text-[10px] font-semibold text-zinc-600 dark:text-zinc-300 dark:text-shadow-hero"></span>
                         </div>
-                        <p id="v-overview" class="text-slate-800 dark:text-slate-100 dark:text-shadow-hero text-xs sm:text-sm leading-relaxed font-medium line-clamp-3 sm:line-clamp-4 transition-opacity duration-300">
+                        <p id="v-overview" class="text-zinc-800 dark:text-zinc-100 dark:text-shadow-hero text-xs sm:text-sm leading-relaxed font-medium line-clamp-3 sm:line-clamp-4 transition-opacity duration-300">
                             Loading synopsis...
                         </p>
                     </div>
 
                     <!-- Primary Action Buttons -->
                     <div class="flex items-center gap-2.5 w-full sm:w-auto">
-                        <button onclick="redirectToUnlock()" class="flex-1 sm:flex-initial h-10 sm:h-11 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-brand-400 to-brand-600 hover:brightness-110 text-slate-950 font-extrabold text-[11px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg shadow-brand-500/30 transition-all duration-200 active:scale-95">
+                        <button onclick="redirectToUnlock()" class="flex-1 sm:flex-initial h-10 sm:h-11 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-brand-400 to-brand-600 hover:brightness-110 text-black font-extrabold text-[11px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-lg shadow-brand-500/30 transition-all duration-200 active:scale-95">
                             <i class="fas fa-play text-[10px]"></i>
                             <span>Watch Now</span>
                         </button>
 
-                        <button onclick="redirectToUnlock()" class="flex-1 sm:flex-initial h-10 sm:h-11 px-4 sm:px-5 rounded-xl bg-white/85 dark:bg-slatepanel/85 hover:bg-white dark:hover:bg-slatecard border border-slate-300 dark:border-white/20 text-slate-900 dark:text-white font-bold text-[11px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-2 backdrop-blur-md transition-all duration-200 active:scale-95">
+                        <button onclick="redirectToUnlock()" class="flex-1 sm:flex-initial h-10 sm:h-11 px-4 sm:px-5 rounded-xl bg-white/85 dark:bg-black/65 hover:bg-white dark:hover:bg-darkcard border border-zinc-300 dark:border-white/25 text-zinc-900 dark:text-white font-bold text-[11px] sm:text-xs tracking-wider uppercase flex items-center justify-center gap-2 backdrop-blur-md transition-all duration-200 active:scale-95">
                             <i class="fas fa-circle-info text-brand-500 dark:text-brand-400 text-xs"></i>
                             <span>More Info</span>
                         </button>
@@ -245,23 +257,23 @@
             </div>
 
             <!-- TV SEASONS (POSTER CARDS) & EPISODES (VIDEO PLAYER CARDS) -->
-            <section id="tv-layout" class="hidden mt-9 sm:mt-12 space-y-7">
+            <section id="tv-layout" class="hidden mt-8 sm:mt-11 space-y-7">
 
                 <!-- 1. SEASONS (Using Poster Cards) -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
                             <span class="w-1.5 h-4 rounded-full bg-brand-400"></span>
-                            <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                            <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-zinc-900 dark:text-white dark:text-shadow-hero">
                                 Seasons
                             </h2>
-                            <span id="season-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-300"></span>
+                            <span id="season-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/15 dark:bg-black/65 border border-brand-400/30 text-brand-600 dark:text-brand-300"></span>
                         </div>
                         <div class="flex items-center gap-1">
-                            <button onclick="scrollContainer('season-pills', -260)" aria-label="Scroll seasons left" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                            <button onclick="scrollContainer('season-pills', -260)" aria-label="Scroll seasons left" class="w-7 h-7 rounded-lg bg-white dark:bg-darkcard border border-zinc-200 dark:border-white/15 text-zinc-600 dark:text-zinc-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
                                 <i class="fas fa-chevron-left text-[10px]"></i>
                             </button>
-                            <button onclick="scrollContainer('season-pills', 260)" aria-label="Scroll seasons right" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                            <button onclick="scrollContainer('season-pills', 260)" aria-label="Scroll seasons right" class="w-7 h-7 rounded-lg bg-white dark:bg-darkcard border border-zinc-200 dark:border-white/15 text-zinc-600 dark:text-zinc-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
                                 <i class="fas fa-chevron-right text-[10px]"></i>
                             </button>
                         </div>
@@ -274,16 +286,16 @@
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
                             <span class="w-1.5 h-4 rounded-full bg-brand-400"></span>
-                            <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                            <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-zinc-900 dark:text-white dark:text-shadow-hero">
                                 Episodes Playlist
                             </h2>
-                            <span id="episode-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/15 text-slate-700 dark:text-slate-200"></span>
+                            <span id="episode-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200/80 dark:bg-black/65 border border-white/15 text-zinc-700 dark:text-zinc-200"></span>
                         </div>
                         <div class="flex items-center gap-1">
-                            <button onclick="scrollContainer('episode-scroll', -420)" aria-label="Scroll episodes left" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                            <button onclick="scrollContainer('episode-scroll', -420)" aria-label="Scroll episodes left" class="w-7 h-7 rounded-lg bg-white dark:bg-darkcard border border-zinc-200 dark:border-white/15 text-zinc-600 dark:text-zinc-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
                                 <i class="fas fa-chevron-left text-[10px]"></i>
                             </button>
-                            <button onclick="scrollContainer('episode-scroll', 420)" aria-label="Scroll episodes right" class="w-7 h-7 rounded-lg bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
+                            <button onclick="scrollContainer('episode-scroll', 420)" aria-label="Scroll episodes right" class="w-7 h-7 rounded-lg bg-white dark:bg-darkcard border border-zinc-200 dark:border-white/15 text-zinc-600 dark:text-zinc-300 hover:border-brand-400 hover:text-brand-400 flex items-center justify-center transition-colors">
                                 <i class="fas fa-chevron-right text-[10px]"></i>
                             </button>
                         </div>
@@ -296,14 +308,14 @@
     </div>
 
     <!-- SEARCH MODAL -->
-    <div id="search-modal" onclick="if(event.target === this) closeSearchModal()" class="fixed inset-0 z-[80] hidden items-start justify-center bg-slatebase/80 backdrop-blur-md pt-16 sm:pt-20 px-3.5 pb-6 transition-opacity duration-200 opacity-0 overflow-y-auto">
-        <div class="w-full max-w-3xl bg-white dark:bg-slatecard border border-slate-200 dark:border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3 mb-3.5">
+    <div id="search-modal" onclick="if(event.target === this) closeSearchModal()" class="fixed inset-0 z-[80] hidden items-start justify-center bg-black/85 backdrop-blur-md pt-16 sm:pt-20 px-3.5 pb-6 transition-opacity duration-200 opacity-0 overflow-y-auto">
+        <div class="w-full max-w-3xl bg-white dark:bg-darkcard border border-zinc-200 dark:border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-zinc-200 dark:border-white/10 pb-3 mb-3.5">
                 <div>
-                    <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Search Catalog</h2>
-                    <p id="search-query-label" class="text-[10px] text-slate-500 dark:text-slate-400">Title</p>
+                    <h2 class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-zinc-900 dark:text-white">Search Catalog</h2>
+                    <p id="search-query-label" class="text-[10px] text-zinc-500 dark:text-zinc-400">Title</p>
                 </div>
-                <button onclick="closeSearchModal()" aria-label="Close Search" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/10 hover:bg-brand-500 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                <button onclick="closeSearchModal()" aria-label="Close Search" class="w-7 h-7 rounded-lg bg-zinc-100 dark:bg-white/10 hover:bg-brand-500 hover:text-white text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition-colors">
                     <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
@@ -312,12 +324,12 @@
     </div>
 
     <!-- CENTERED CLOSING FOOTER -->
-    <footer class="border-t border-slate-200 dark:border-white/10 bg-white/85 dark:bg-slatepanel/85 backdrop-blur-md py-6 px-4 text-center">
+    <footer class="border-t border-zinc-200 dark:border-white/10 bg-white/85 dark:bg-black py-6 px-4 text-center mt-auto">
         <div class="max-w-4xl mx-auto flex flex-col items-center justify-center gap-1.5">
             <a href="/" class="inline-flex items-baseline font-display font-black text-sm tracking-tight select-none">
-                <span class="text-slate-900 dark:text-white">AIRDATE</span><span class="text-brand-500 dark:text-brand-400">.LIVE</span>
+                <span class="text-zinc-900 dark:text-white">AIRDATE</span><span class="text-brand-500 dark:text-brand-400">.LIVE</span>
             </a>
-            <p class="text-slate-600 dark:text-slate-300 text-[11px] font-bold tracking-wider uppercase">
+            <p class="text-zinc-600 dark:text-zinc-300 text-[11px] font-bold tracking-wider uppercase">
                IKLAN ADS NATIVE
             </p>
         </div>
@@ -327,7 +339,7 @@
         const API = {
             KEY: '22be462e6d3de1dbab03d1ca50847b5a',
             BASE: 'https://api.themoviedb.org/3',
-            IMG: 'https://image.tmdb.org/t/p/w500',
+            IMG: 'https://image.tmdb.org/t/p/w780',
             FULL: 'https://image.tmdb.org/t/p/original'
         };
 
@@ -348,6 +360,28 @@
         let cachedTvData = null;
         let cachedEpisodesList = [];
         let searchDebounce = null;
+
+        // Pastikan halaman selalu dimulai dari paling atas di semua perangkat
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        // Preload gambar Full HD agar tampil sangat tajam tanpa blur
+        function applySharpBackdrop(imageUrl) {
+            const bgContainer = document.getElementById('backdrop-container');
+            if (!bgContainer || !imageUrl) return;
+            const loader = new Image();
+            loader.onload = () => {
+                bgContainer.style.backgroundImage = `url('${imageUrl}')`;
+                bgContainer.classList.remove('opacity-0');
+            };
+            loader.onerror = () => {
+                bgContainer.style.backgroundImage = `url('${imageUrl}')`;
+                bgContainer.classList.remove('opacity-0');
+            };
+            loader.src = imageUrl;
+        }
 
         function formatVideoTimestamp(minutes) {
             const minsNum = Number(minutes);
@@ -416,7 +450,7 @@
                 if (themeIcon) themeIcon.className = 'fas fa-sun text-amber-400 text-xs';
             } else {
                 htmlTag.classList.remove('dark');
-                if (themeIcon) themeIcon.className = 'fas fa-moon text-slate-700 text-xs';
+                if (themeIcon) themeIcon.className = 'fas fa-moon text-zinc-700 text-xs';
             }
         }
 
@@ -455,10 +489,10 @@
             const nav = document.getElementById('navbar');
             if (!nav) return;
             if (window.scrollY > 20) {
-                nav.classList.add('bg-slate-50/90', 'dark:bg-slatebase/90', 'backdrop-blur-xl', 'border-slate-200/80', 'dark:border-white/10');
+                nav.classList.add('bg-zinc-100/90', 'dark:bg-black/90', 'backdrop-blur-xl', 'border-zinc-200/80', 'dark:border-white/10');
                 nav.classList.remove('border-transparent');
             } else {
-                nav.classList.remove('bg-slate-50/90', 'dark:bg-slatebase/90', 'backdrop-blur-xl', 'border-slate-200/80', 'dark:border-white/10');
+                nav.classList.remove('bg-zinc-100/90', 'dark:bg-black/90', 'backdrop-blur-xl', 'border-zinc-200/80', 'dark:border-white/10');
                 nav.classList.add('border-transparent');
             }
         });
@@ -495,7 +529,7 @@
             const label = document.getElementById('search-query-label');
 
             label.innerText = `Searching "${query}"...`;
-            grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-400 font-medium text-xs"><i class="fas fa-circle-notch fa-spin text-brand-400 mr-1.5"></i>Searching...</div>';
+            grid.innerHTML = '<div class="col-span-full py-8 text-center text-zinc-400 font-medium text-xs"><i class="fas fa-circle-notch fa-spin text-brand-400 mr-1.5"></i>Searching...</div>';
             openSearchModal();
 
             try {
@@ -536,7 +570,7 @@
                 const results = (data.results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv');
 
                 if (results.length === 0) {
-                    grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-400 font-medium text-xs">No results found.</div>';
+                    grid.innerHTML = '<div class="col-span-full py-8 text-center text-zinc-400 font-medium text-xs">No results found.</div>';
                     return;
                 }
 
@@ -550,19 +584,19 @@
         function renderSearchCard(item, mediaType, isDirect) {
             const title = item.title || item.name || 'Untitled';
             const year = (item.release_date || item.first_air_date || '----').split('-')[0];
-            const poster = item.poster_path ? `${API.IMG}${item.poster_path}` : 'https://placehold.co/300x450/1e293b/38bdf8?text=No+Poster';
+            const poster = item.poster_path ? `${API.IMG}${item.poster_path}` : 'https://placehold.co/300x450/0a0a0a/38bdf8?text=No+Poster';
             const rating = item.vote_average ? item.vote_average.toFixed(1) : 'N/A';
 
             return `
-                <div onclick="selectSearchResult('${mediaType}', '${item.id}')" class="bg-slate-50 dark:bg-slatepanel border ${isDirect ? 'border-brand-400 video-card-active' : 'border-slate-200 dark:border-white/10'} rounded-xl overflow-hidden cursor-pointer hover:-translate-y-0.5 transition-all group">
-                    <div class="relative aspect-[2/3] bg-slatebase overflow-hidden">
+                <div onclick="selectSearchResult('${mediaType}', '${item.id}')" class="bg-zinc-50 dark:bg-darkpanel border ${isDirect ? 'border-brand-400 video-card-active' : 'border-zinc-200 dark:border-white/10'} rounded-xl overflow-hidden cursor-pointer hover:-translate-y-0.5 transition-all group">
+                    <div class="relative aspect-[2/3] bg-black overflow-hidden">
                         <img src="${poster}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                        <span class="absolute top-1.5 left-1.5 bg-brand-400 text-slate-950 text-[8px] font-black px-1.5 py-0.5 rounded uppercase">${mediaType}</span>
-                        <span class="absolute bottom-1.5 right-1.5 bg-slatebase/85 text-amber-300 text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5"><i class="fas fa-star text-[7px] text-amber-400"></i>${rating}</span>
+                        <span class="absolute top-1.5 left-1.5 bg-brand-400 text-black text-[8px] font-black px-1.5 py-0.5 rounded uppercase">${mediaType}</span>
+                        <span class="absolute bottom-1.5 right-1.5 bg-black/85 text-amber-300 text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5"><i class="fas fa-star text-[7px] text-amber-400"></i>${rating}</span>
                     </div>
                     <div class="p-2">
-                        <h3 class="text-[11px] font-bold text-slate-900 dark:text-white truncate group-hover:text-brand-400">${title}</h3>
-                        <p class="text-[9px] text-slate-500 mt-0.5">${year}</p>
+                        <h3 class="text-[11px] font-bold text-zinc-900 dark:text-white truncate group-hover:text-brand-400">${title}</h3>
+                        <p class="text-[9px] text-zinc-500 mt-0.5">${year}</p>
                     </div>
                 </div>
             `;
@@ -590,6 +624,7 @@
 
         function selectSearchResult(type, id) {
             closeSearchModal();
+            window.scrollTo(0, 0);
             const saved = getSavedWatchState(type, id);
             const s = saved ? saved.s : 1;
             const e = saved ? saved.e : 1;
@@ -657,14 +692,14 @@
 
                 cachedTvData = data;
                 const title = data.title || data.name || 'Untitled';
-                mainBackdropUrl = data.backdrop_path ? `${API.FULL}${data.backdrop_path}` : (data.poster_path ? `${API.FULL}${data.poster_path}` : 'https://placehold.co/1280x720/1e293b/38bdf8?text=AIR');
+                mainBackdropUrl = data.backdrop_path ? `${API.FULL}${data.backdrop_path}` : (data.poster_path ? `${API.FULL}${data.poster_path}` : 'https://placehold.co/1920x1080/000000/38bdf8?text=AIR');
                 mainPosterUrl = data.poster_path ? `${API.IMG}${data.poster_path}` : mainBackdropUrl;
 
                 const resolvedShowRuntime = data.runtime || (data.episode_run_time && data.episode_run_time.length > 0 ? data.episode_run_time[0] : 45);
                 defaultShowRuntimeMins = Number(resolvedShowRuntime) > 0 ? Number(resolvedShowRuntime) : 45;
 
                 document.title = `${title} - live`;
-                document.getElementById('backdrop-container').style.backgroundImage = `url('${mainBackdropUrl}')`;
+                applySharpBackdrop(mainBackdropUrl);
                 document.getElementById('v-poster').src = mainPosterUrl;
                 document.getElementById('v-poster').alt = title;
                 document.getElementById('v-title').innerText = title;
@@ -723,14 +758,14 @@
                 const posterImg = s.poster_path ? `${API.IMG}${s.poster_path}` : mainPosterUrl;
 
                 return `
-                    <div onclick="selectSeason(${tvId}, ${s.season_number})" class="snap-start flex-none w-[96px] sm:w-[116px] bg-white dark:bg-slatecard rounded-xl overflow-hidden cursor-pointer border ${isActive ? 'border-brand-400 season-poster-active' : 'border-slate-200 dark:border-white/15 hover:border-brand-400/60'} transition-all duration-300 group shadow-sm">
-                        <div class="relative w-full aspect-[2/3] bg-slatepanel overflow-hidden">
-                            <img src="${posterImg}" onerror="this.src='${mainPosterUrl}'" alt="Season ${s.season_number}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out brightness-105" loading="lazy">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slatebase/90 via-slatebase/20 to-transparent"></div>
-                            ${isLatest ? '<span class="absolute top-1.5 left-1.5 bg-brand-400 text-slate-950 text-[7px] font-black px-1.5 py-0.5 rounded uppercase">New</span>' : ''}
+                    <div onclick="selectSeason(${tvId}, ${s.season_number})" class="snap-start flex-none w-[96px] sm:w-[116px] bg-white dark:bg-darkcard rounded-xl overflow-hidden cursor-pointer border ${isActive ? 'border-brand-400 season-poster-active' : 'border-zinc-200 dark:border-white/15 hover:border-brand-400/60'} transition-all duration-300 group shadow-sm">
+                        <div class="relative w-full aspect-[2/3] bg-black overflow-hidden">
+                            <img src="${posterImg}" onerror="this.src='${mainPosterUrl}'" alt="Season ${s.season_number}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                            ${isLatest ? '<span class="absolute top-1.5 left-1.5 bg-brand-400 text-black text-[7px] font-black px-1.5 py-0.5 rounded uppercase">New</span>' : ''}
                             <div class="absolute bottom-1.5 inset-x-1.5 text-center">
                                 <span class="text-[11px] font-extrabold ${isActive ? 'text-brand-300' : 'text-white'} block truncate">Season ${s.season_number}</span>
-                                <span class="text-[9px] text-slate-200 font-semibold">${s.episode_count || 0} Eps</span>
+                                <span class="text-[9px] text-zinc-300 font-semibold">${s.episode_count || 0} Eps</span>
                             </div>
                         </div>
                     </div>
@@ -749,7 +784,7 @@
         async function loadEpisodes(tvId, sNum, targetEpisode) {
             const scroll = document.getElementById('episode-scroll');
             const epBadge = document.getElementById('episode-count-badge');
-            scroll.innerHTML = '<div class="w-full py-6 text-center text-slate-400 font-medium text-xs"><i class="fas fa-circle-notch fa-spin text-brand-400 mr-1.5"></i>Loading episodes...</div>';
+            scroll.innerHTML = '<div class="w-full py-6 text-center text-zinc-400 font-medium text-xs"><i class="fas fa-circle-notch fa-spin text-brand-400 mr-1.5"></i>Loading episodes...</div>';
 
             try {
                 const res = await fetch(`${API.BASE}/tv/${tvId}/season/${sNum}?api_key=${API.KEY}`);
@@ -759,7 +794,7 @@
                 if (!data.episodes || data.episodes.length === 0) {
                     cachedEpisodesList = [];
                     if (epBadge) epBadge.innerText = '0 Episodes';
-                    scroll.innerHTML = '<div class="w-full py-6 text-center text-slate-400 font-medium text-xs">No episodes available.</div>';
+                    scroll.innerHTML = '<div class="w-full py-6 text-center text-zinc-400 font-medium text-xs">No episodes available.</div>';
                     return;
                 }
 
@@ -778,14 +813,16 @@
                 const activeEpData = data.episodes.find(e => e.episode_number === activeENum) || data.episodes[0];
                 applyEpisodeDetails(activeEpData);
 
+                // Geser daftar episode secara horizontal saja agar posisi halaman tidak turun ke tengah
                 requestAnimationFrame(() => {
                     const activeEl = scroll.querySelector('[data-active="true"]');
-                    if (activeEl) {
-                        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    if (activeEl && scroll) {
+                        const targetLeft = activeEl.offsetLeft - (scroll.clientWidth / 2) + (activeEl.clientWidth / 2);
+                        scroll.scrollTo({ left: targetLeft, behavior: 'smooth' });
                     }
                 });
             } catch (_) {
-                scroll.innerHTML = '<div class="w-full py-6 text-center text-slate-400 font-medium text-xs">Failed to load episodes.</div>';
+                scroll.innerHTML = '<div class="w-full py-6 text-center text-zinc-400 font-medium text-xs">Failed to load episodes.</div>';
             }
         }
 
@@ -800,26 +837,26 @@
                 const staggerDelay = Math.min(idx * 35, 350);
 
                 return `
-                    <div data-active="${isActiveEp}" style="animation-delay: ${staggerDelay}ms;" onclick="handleEpisodeReload(${tvId}, ${sNum}, ${ep.episode_number})" class="smooth-enter snap-start flex-none w-[210px] sm:w-[250px] bg-white dark:bg-slatecard rounded-xl overflow-hidden cursor-pointer border ${isActiveEp ? 'border-brand-400 video-card-active' : 'border-slate-200 dark:border-white/15 hover:border-brand-400/60'} transition-all duration-300 group shadow-sm">
+                    <div data-active="${isActiveEp}" style="animation-delay: ${staggerDelay}ms;" onclick="handleEpisodeReload(${tvId}, ${sNum}, ${ep.episode_number})" class="smooth-enter snap-start flex-none w-[210px] sm:w-[250px] bg-white dark:bg-darkcard rounded-xl overflow-hidden cursor-pointer border ${isActiveEp ? 'border-brand-400 video-card-active' : 'border-zinc-200 dark:border-white/15 hover:border-brand-400/60'} transition-all duration-300 group shadow-sm">
                         
-                        <div class="relative w-full aspect-video bg-slatepanel overflow-hidden">
-                            <img src="${thumb}" onerror="this.src='${mainBackdropUrl}'" alt="Episode ${ep.episode_number}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out brightness-110" loading="lazy">
+                        <div class="relative w-full aspect-video bg-black overflow-hidden">
+                            <img src="${thumb}" onerror="this.src='${mainBackdropUrl}'" alt="Episode ${ep.episode_number}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" loading="lazy">
                             
-                            <div class="absolute inset-0 bg-gradient-to-t from-slatebase/75 via-transparent to-slatebase/20"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
 
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-9 h-9 rounded-full ${isActiveEp ? 'bg-brand-400 text-slate-950 scale-105' : 'bg-slatebase/75 text-white border border-white/30 group-hover:bg-brand-400 group-hover:text-slate-950 group-hover:border-transparent'} backdrop-blur-md flex items-center justify-center pl-0.5 shadow-lg transition-all duration-200">
+                                <div class="w-9 h-9 rounded-full ${isActiveEp ? 'bg-brand-400 text-black scale-105' : 'bg-black/75 text-white border border-white/30 group-hover:bg-brand-400 group-hover:text-black group-hover:border-transparent'} backdrop-blur-md flex items-center justify-center pl-0.5 shadow-lg transition-all duration-200">
                                     <i class="fas fa-play text-[10px]"></i>
                                 </div>
                             </div>
 
-                            <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-slatebase/80 backdrop-blur-md border border-white/15 text-[9px] font-black tracking-wide ${isActiveEp ? 'text-brand-400' : 'text-white'}">
+                            <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/15 text-[9px] font-black tracking-wide ${isActiveEp ? 'text-brand-400' : 'text-white'}">
                                 EP ${ep.episode_number}
                             </span>
 
                             ${isActiveEp ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-red-600 text-white text-[8px] font-black uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>Selected</span>' : ''}
 
-                            ${timestampLabel ? `<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-slatebase/85 text-white text-[9px] font-mono font-bold">${timestampLabel}</span>` : ''}
+                            ${timestampLabel ? `<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/85 text-white text-[9px] font-mono font-bold">${timestampLabel}</span>` : ''}
 
                             <div class="absolute bottom-0 inset-x-0 h-1 bg-white/25">
                                 <div class="h-full ${isActiveEp ? 'w-full bg-brand-400' : 'w-0 group-hover:w-1/3 bg-brand-400/80'} transition-all duration-300"></div>
@@ -827,10 +864,10 @@
                         </div>
 
                         <div class="p-2.5">
-                            <h3 class="text-xs font-extrabold ${isActiveEp ? 'text-brand-500 dark:text-brand-400' : 'text-slate-900 dark:text-white group-hover:text-brand-400'} truncate transition-colors">
+                            <h3 class="text-xs font-extrabold ${isActiveEp ? 'text-brand-500 dark:text-brand-400' : 'text-zinc-900 dark:text-white group-hover:text-brand-400'} truncate transition-colors">
                                 ${ep.episode_number}. ${ep.name || `Episode ${ep.episode_number}`}
                             </h3>
-                            <p class="text-[10px] text-slate-500 dark:text-slate-300 mt-0.5 font-medium">
+                            <p class="text-[10px] text-zinc-500 dark:text-zinc-300 mt-0.5 font-medium">
                                 ${epMins} min${ep.air_date ? ` • ${ep.air_date}` : ''}
                             </p>
                         </div>
@@ -883,14 +920,12 @@
             const epMins = resolveEpisodeMinutes(epData);
             document.getElementById('v-runtime').innerHTML = `<i class="far fa-clock text-brand-500 dark:text-brand-400 text-[10px]"></i><span>${epMins}m</span>`;
 
-            const bgContainer = document.getElementById('backdrop-container');
-            if (bgContainer) {
-                const bgUrl = (epData.still_path && epData.still_path.length > 5) ? `${API.FULL}${epData.still_path}` : mainBackdropUrl;
-                if (bgUrl) bgContainer.style.backgroundImage = `url('${bgUrl}')`;
-            }
+            const bgUrl = (epData.still_path && epData.still_path.length > 5) ? `${API.FULL}${epData.still_path}` : mainBackdropUrl;
+            if (bgUrl) applySharpBackdrop(bgUrl);
         }
 
         async function init() {
+            window.scrollTo(0, 0);
             const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
             updateThemeUI(savedTheme !== null ? savedTheme === 'dark' : true);
 
@@ -902,6 +937,7 @@
             await loadMediaDetail(route.type, route.id, route.s, route.e);
 
             window.addEventListener('popstate', () => {
+                window.scrollTo(0, 0);
                 const r = parseCleanPath();
                 loadMediaDetail(r.type, r.id, r.s, r.e);
             });
@@ -913,6 +949,7 @@
 
         window.addEventListener('DOMContentLoaded', init);
     </script>
+</body>
 <!-- Histats.com  START  (aync)-->
 <script type="text/javascript">var _Hasync= _Hasync|| [];
 _Hasync.push(['Histats.start', '1,5065396,4,0,0,0,00010000']);
